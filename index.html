@@ -72,8 +72,8 @@ body.cho{color-scheme:light;--bg:#ffe9a3;--card:#fffaf0;--ink:#4a2c12;--mut:#7a5
 @media(prefers-reduced-motion:reduce){.cho *{animation:none!important}}
 </style></head><body><div class="app"><nav id="menu"></nav><div class="wrap"><header>TIẾNG ANH MS TRINH</header><div class="mai"></div>
 <div class="demo" id="demo">Bản mẫu: học sinh và số liệu đều là giả. Xu làm bài chỉ lưu trên máy này.</div><main id="m"></main></div></div>
-<script src="cau-hinh.js?v=4"></script>
-<script src="units.js?v=4"></script>
+<script src="cau-hinh.js?v=5"></script>
+<script src="units.js?v=5"></script>
 <script>
 // cau-hinh.js có địa chỉ máy chủ Google thì trang chạy thật (đăng nhập, ghi xu vào bảng). Không có thì là bản mẫu với dữ liệu giả dưới đây.
 const MAY_CHU=window.MAY_CHU||"", THAT=!!MAY_CHU;
@@ -222,7 +222,10 @@ function lamCau(){
 // Máy tính: vừa ghi âm vừa nhận giọng. Điện thoại không cho hai việc cùng lúc, nên ưu tiên nhận giọng để chấm.
 const NhanGiong=window.SpeechRecognition||window.webkitSpeechRecognition;
 const DIDONG=/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
-const tuNoi=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/\byo[- ]?yo'?s?\b/g,m=>/s$/.test(m)?"yoyos":"yoyo").replace(/yoghurts?|yogurts/g,"yogurt").replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
+const SO_CHU={11:"eleven",12:"twelve",13:"thirteen",14:"fourteen",15:"fifteen",16:"sixteen",17:"seventeen",18:"eighteen",19:"nineteen",20:"twenty"};
+// Máy nhận giọng hay viết số bằng chữ số, tách "teapot" thành hai từ, viết "that is" thay cho "that's". Đưa về một dạng trước khi chấm.
+const tuNoi=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/\d+/g,m=>SO_CHU[m]||m).replace(/\btea pot/g,"teapot").replace(/\b(?:z|zee|see|the) ?boo\b|\bzeebu\b/g,"zebu")
+  .replace(/\b(he|she|it|that) is\b/g,"$1's").replace(/\b(we|they) are\b/g,"$1're").replace(/\bdo not\b/g,"don't").replace(/\bis not\b/g,"isn't").replace(/\b(he|she|it|that)'s not\b/g,"$1 isn't").replace(/\byo[- ]?yo'?s?\b/g,m=>/s$/.test(m)?"yoyos":"yoyo").replace(/yoghurts?|yogurts/g,"yogurt").replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
 // Điểm = phần trăm số từ đúng thứ tự, thang 10. Thiếu từ chính thì tối đa 5.
 function chamNoi(cau,chinh,nghe){
   const a=tuNoi(cau),b=tuNoi(nghe),L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
@@ -235,7 +238,7 @@ let huyNoi=null;
 function lamNoi(k,bao,u,i,c,tong){
   const khung=c.dung.replace(c.chinh,"____"),hoi=document.createElement("div"),goi=document.createElement("div"),mic=nut("🎤 Bấm để nói","mic",noi),sau=document.createElement("div");
   hoi.className="hoi";hoi.textContent=c.hoi;goi.className="goi";goi.textContent=c.lai?c.dung:khung;sau.className="cap";
-  k.append(hoi,goi,mic,bao,sau);bao.textContent=c.lai?"Nghe câu hỏi rồi nói lại nhé.":"Nghe câu hỏi, nhìn tranh rồi trả lời nhé.";
+  k.append(hoi,goi,mic,bao,sau);bao.textContent=c.lai?"Nghe rồi nói lại nhé.":c.nghe?"Nghe câu hỏi, nhìn tranh rồi trả lời nhé.":"Nhìn tranh rồi nói cả câu nhé.";
   let lan=0,cao=-1,ban=null,dangNoi=null,loi=0;
   const chuaCham=t=>{mic.hidden=true;bao.textContent=t;hien(false)};
   function hien(coDiem){
