@@ -60,9 +60,9 @@ body.cho{color-scheme:light;--bg:#ffe9a3;--card:#fffaf0;--ink:#4a2c12;--mut:#7a5
 .cho .chon button,.cho .tu button{border:4px solid var(--line);border-radius:20px;font-weight:900;font-size:1.35rem;min-height:64px}
 .cho .chon.tranh{grid-template-columns:repeat(3,1fr)}.cho .chon.tranh button{padding:4px;min-height:120px}.cho .chon.tranh :last-child:nth-child(3){grid-column:auto;justify-self:stretch;width:auto}
 .cho .chon.chu button{font-size:2.6rem;line-height:1;min-height:84px}.cho .chon.dien{grid-template-columns:1fr}
-.cho .chon button.dung{border-color:#1f7a45}.cho .chon.tranh button.dung{box-shadow:0 0 0 4px #1f7a45}.cho .chon button.sai{border-color:var(--line);opacity:.4;animation:lac .35s}
+.cho .chon button.dung{border-color:#1f7a45}.cho .chon.tranh button.dung{box-shadow:0 0 0 4px #1f7a45}.cho .tu.ghep button.sai{opacity:.4;animation:lac .35s}.cho .chon button.sai{border-color:var(--line);opacity:.4;animation:lac .35s}
 .cho .mau{font-size:3.2rem;font-weight:900;line-height:1.2}.cho .mau.cau{font-size:1.7rem}.cho .mau u{color:#1f7a45;text-decoration-color:var(--camdam)}
-.cho .tu.xepchu{gap:6px}.cho .tu.xepchu button{min-width:0;width:calc((100% - 30px)/6);max-width:64px;padding:4px 0;font-size:1.7rem}.cho .tu.o{padding:6px 0}.cho .tu.o{border-color:var(--camdam);background:#fffaf0}.cho .tu.o.dung{border-color:#1f7a45;background:var(--mint)}.cho .tu.o.sai{animation:lac .35s}
+.cho .tu.ghep{gap:12px}.cho .tu.ghep button{width:84px;min-height:84px;font-size:2.6rem;line-height:1}.cho .tu.ghep button.xong{visibility:hidden}.cho .mau i{font-style:normal;color:#1f7a45}.cho .tu.o{padding:6px 0}.cho .tu.o{border-color:var(--camdam);background:#fffaf0}.cho .tu.o.dung{border-color:#1f7a45;background:var(--mint)}.cho .tu.o.sai{animation:lac .35s}
 .cho .goi{font-size:1.45rem;font-weight:900}.cho .goi .co{color:#14703a}.cho .goi .thieu{color:#b42318}.cho .mic{font-size:1.35rem;font-weight:900;min-height:72px;border-radius:36px}
 .cho .bao{font-size:1.35rem;font-weight:900;min-height:38px}.bao.vui{color:#14603a}
 .sao{display:flex;justify-content:center;gap:6px;margin:8px 0}.sao svg{width:44px}.sao .chua{opacity:.22;filter:grayscale(1)}
@@ -72,8 +72,8 @@ body.cho{color-scheme:light;--bg:#ffe9a3;--card:#fffaf0;--ink:#4a2c12;--mut:#7a5
 @media(prefers-reduced-motion:reduce){.cho *{animation:none!important}}
 </style></head><body><div class="app"><nav id="menu"></nav><div class="wrap"><header>TIẾNG ANH MS TRINH</header><div class="mai"></div>
 <div class="demo" id="demo">Bản mẫu: học sinh và số liệu đều là giả. Xu làm bài chỉ lưu trên máy này.</div><main id="m"></main></div></div>
-<script src="cau-hinh.js?v=3"></script>
-<script src="units.js?v=3"></script>
+<script src="cau-hinh.js?v=4"></script>
+<script src="units.js?v=4"></script>
 <script>
 // cau-hinh.js có địa chỉ máy chủ Google thì trang chạy thật (đăng nhập, ghi xu vào bảng). Không có thì là bản mẫu với dữ liệu giả dưới đây.
 const MAY_CHU=window.MAY_CHU||"", THAT=!!MAY_CHU;
@@ -184,7 +184,7 @@ function lamCau(){
   const loa=(t,l)=>{const b=nut(LOA,l,()=>phat(u,t));b.setAttribute("aria-label","Nghe lại");return b};
   if(c.tranh)k.insertAdjacentHTML("beforeend",`<img class="hinh" src="${tep(u,c.tranh+".jpg")}" alt="">`);
   if(c.hoi&&p.kieu!="noi"){const h=document.createElement("div");h.className="hoi";if(c.nghe)h.append(loa(c.nghe,"loa nho"));h.append(c.hoi);k.append(h)}
-  else if(c.nghe)k.append(loa(c.nghe,p.kieu=="xepchu"||p.kieu=="noi"?"loa vua":"loa"));
+  else if(c.nghe)k.append(loa(c.nghe,p.kieu=="ghep"||p.kieu=="noi"?"loa vua":"loa"));
   const bao=document.createElement("div");bao.className="bao";bao.setAttribute("role","status");
   const dung=()=>{if(xong)return;xong=true;bao.textContent=lanDau?["Giỏi lắm! ⭐","Tuyệt vời! ⭐","Em làm tốt lắm! ⭐"][i%3]:"Đúng rồi!";bao.classList.add("vui");chucMung(36);phat(u,c.doc||c.nghe,650);
     dau.querySelectorAll(".vach i")[i].className="xong";
@@ -193,8 +193,8 @@ function lamCau(){
     const n=nut(i+1<ds.length?"Câu tiếp theo":"Xem kết quả","go",lamCau);k.append(n);n.focus({preventScroll:true});n.scrollIntoView({block:"nearest"})};
   const sai=t=>{lanDau=false;not([294,262],"sine",.15);bao.textContent=t||"Thử lại nhé!"};
   if(p.kieu=="noi"){lamNoi(k,bao,u,i,c,ds.length)}
-  else if(p.kieu=="xep"||p.kieu=="xepchu"){
-    const noi=p.kieu=="xep"?" ":"",w=c.dung.split(noi),o=document.createElement("div"),t=document.createElement("div");o.className="tu o "+p.kieu;t.className="tu "+p.kieu;let lan=0;
+  else if(p.kieu=="xep"){
+    const noi=" ",w=c.dung.split(noi),o=document.createElement("div"),t=document.createElement("div");o.className="tu o "+p.kieu;t.className="tu "+p.kieu;let lan=0;
     let x=tron(w);for(let z=0;z<20&&x.join(noi)==c.dung;z++)x=tron(w);
     x.forEach(v=>t.append(nut(v,"",e=>{if(xong)return;const b=e.currentTarget;o.classList.remove("sai");
       if(b.parentNode==o){t.append(b);return}
@@ -202,6 +202,14 @@ function lamCau(){
       if([...o.children].map(y=>y.textContent).join(noi)==c.dung){o.classList.add("dung");dung();return}
       o.classList.add("sai");lan++;sai(lan>1?"Đáp án là: "+c.dung+". Em xếp lại nhé!":"Thử lại nhé! Chạm vào từng ô để xếp lại.")})));
     k.append(o,t);
+  }else if(p.kieu=="ghep"){
+    // Chạm lần lượt các chữ cái còn thiếu, từ trái sang phải.
+    const mau=document.createElement("div"),t=document.createElement("div"),can=[...c.mau].flatMap((x,z)=>x=="_"?[z]:[]);let o=0;mau.className="mau";t.className="tu ghep";
+    const ve=()=>{mau.innerHTML=[...c.mau].map((x,z)=>x!="_"?x:can.indexOf(z)<o?`<i>${c.dung[z]}</i>`:"<u>&nbsp;&nbsp;</u>").join("")};ve();
+    tron(c.chu).forEach(v=>{const b=nut(v,"",()=>{if(xong||b.classList.contains("sai"))return;
+      if(v!=c.dung[can[o]]){b.classList.add("sai");setTimeout(()=>b.classList.remove("sai"),700);sai();return}
+      b.classList.add("xong");o++;ve();if(o==can.length)dung();else{bao.textContent="";not([660],"triangle",.15)}});t.append(b)});
+    k.append(mau,t);
   }else{
     let mau;if(c.mau){mau=document.createElement("div");mau.className=p.kieu=="dien"?"mau cau":"mau";mau.innerHTML=c.mau.replace("_",p.kieu=="dien"?"<u>&emsp;&emsp;&emsp;</u>":"<u>&nbsp;&nbsp;</u>");k.append(mau)}
     const o=document.createElement("div");o.className="chon "+p.kieu;
@@ -226,8 +234,8 @@ function chamNoi(cau,chinh,nghe){
 let huyNoi=null;
 function lamNoi(k,bao,u,i,c,tong){
   const khung=c.dung.replace(c.chinh,"____"),hoi=document.createElement("div"),goi=document.createElement("div"),mic=nut("🎤 Bấm để nói","mic",noi),sau=document.createElement("div");
-  hoi.className="hoi";hoi.textContent=c.hoi;goi.className="goi";goi.textContent=khung;sau.className="cap";
-  k.append(hoi,goi,mic,bao,sau);bao.textContent="Nghe câu hỏi, nhìn tranh rồi trả lời nhé.";
+  hoi.className="hoi";hoi.textContent=c.hoi;goi.className="goi";goi.textContent=c.lai?c.dung:khung;sau.className="cap";
+  k.append(hoi,goi,mic,bao,sau);bao.textContent=c.lai?"Nghe câu hỏi rồi nói lại nhé.":"Nghe câu hỏi, nhìn tranh rồi trả lời nhé.";
   let lan=0,cao=-1,ban=null,dangNoi=null,loi=0;
   const chuaCham=t=>{mic.hidden=true;bao.textContent=t;hien(false)};
   function hien(coDiem){
