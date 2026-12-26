@@ -101,6 +101,8 @@ const doc=()=>{B=TRONG();try{Object.assign(B,JSON.parse(localStorage.getItem(KHO
   if(B.ban!=3){B=TRONG();B.ban=3}                                          // kết quả của bản cũ (30 câu một lượt) không dùng nữa
   if(B.dang&&(!UNITS[B.dang.u]||!UNITS[B.dang.u].bai[B.dang.b-1]))B.dang=null};
 const luu=()=>{try{localStorage.setItem(KHO,JSON.stringify(B))}catch(e){}};
+// Bài luyện nói: em phải nói (được chấm điểm, cao hay thấp đều tính) ít nhất NOI_IT_NHAT câu thì mới nộp bài và nhận xu.
+const NOI_IT_NHAT=3, canNoi=(u,b)=>Math.min(NOI_IT_NHAT,phanCua(u,b).filter(p=>p.kieu=="noi").reduce((a,p)=>a+p.cau.length,0));
 const XU_BAI=1, phanCua=(u,b)=>UNITS[u].bai[b-1].phan, soCau=(u,b)=>phanCua(u,b).reduce((a,p)=>a+p.cau.length,0), daXong=u=>UNITS[u].bai.filter((x,i)=>B.cao[u+"-"+(i+1)]!=null).length;
 let xuGoc=S.xu;
 function capNhatXu(){
@@ -166,7 +168,7 @@ function xoaThu(){B=TRONG();B.ban=3;luu();capNhatXu();go("Bài tập")}
 function moUnit(u){
   giaoDien(1);
   M().innerHTML=card("Unit "+u+": "+TEN_UNIT[u],`<img class="bia" src="${tep(u,UNITS[u].bia+".jpg")}" alt="">`+UNITS[u].bai.map((x,i)=>{const b=i+1,d=B.cao[u+"-"+b];
-    return `<button class="unit" onclick="moBai(${u},${b})"><i>${b}</i><div><b>Bài ${b}</b><span class="mut">${B.dang&&B.dang.u==u&&B.dang.b==b?x.ten+". Đang làm dở":x.ten}</span></div><span class="tag"${d==null?' style="background:var(--sun)"':""}>${d==null?`+${XU_BAI} xu`:`✓ ${d}/${soCau(u,b)}`}</span></button>`}).join(""));
+    return `<button class="unit" onclick="moBai(${u},${b})"><i>${b}</i><div><b>Bài ${b}</b><span class="mut">${B.dang&&B.dang.u==u&&B.dang.b==b?x.ten+". Đang làm dở":x.ten}${canNoi(u,b)&&d==null?`. Nói ít nhất ${canNoi(u,b)} câu để được xu`:""}</span></div><span class="tag"${d==null?' style="background:var(--sun)"':""}>${d==null?`+${XU_BAI} xu`:`✓ ${d}/${soCau(u,b)}`}</span></button>`}).join(""));
   M().append(nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
 function moBai(u,b){
   if(!(B.dang&&B.dang.u==u&&B.dang.b==b)){B.dang={u,b,i:0,kq:[],id:Date.now().toString(36)+Math.random().toString(36).slice(2,10)};luu()}
@@ -259,7 +261,9 @@ function lamNoi(k,bao,u,i,c,tong){
     if(ban)sau.append(nut("▶ Nghe giọng em","go phu",()=>{if(tieng)tieng.pause();tieng=new Audio(ban);tieng.play().catch(()=>{})}));
     if(!dau)sau.append(nut("🔊 Nghe câu mẫu","go phu",()=>phat(u,c.doc)));
     const n=nut(coDiem?(i+1<tong?"Câu tiếp theo":"Xem kết quả"):"Bỏ qua câu này",dau?"go phu":"go",()=>{
-      dung();B.dang.kq[i]=cao>=7?1:0;(B.dang.noi=B.dang.noi||[]).push(cao<0?null:cao);B.dang.i=i+1;luu();if(ban)URL.revokeObjectURL(ban);lamCau()});
+      dung();B.dang.kq[i]=cao>=7?1:0;(B.dang.noi=B.dang.noi||[])[i]=cao<0?null:cao;
+      // Vòng hai (vong) chỉ mở lại các câu đã bỏ qua.
+      let ke=i+1;while(B.dang.vong&&ke<tong&&B.dang.noi[ke]!=null)ke++;B.dang.i=ke;luu();if(ban)URL.revokeObjectURL(ban);lamCau()});
     n.style.gridColumn="1/-1";sau.append(n)}
   function dung(){if(dangNoi)dangNoi.huy()}
   huyNoi=dung;
@@ -301,8 +305,15 @@ function lamNoi(k,bao,u,i,c,tong){
       if(kq.d>=7)chucMung(36);bao.classList.toggle("vui",kq.d>=7);
       hien(true)}}
 }
+function noiThem(daNoi,can){
+  const {u,b}=B.dang;
+  M().innerHTML=card("",`<div style="text-align:center"><h2>Em nói thêm nhé!</h2><p>Em đã nói <b>${daNoi}</b> câu. Nói ít nhất <b>${can}</b> câu thì được xu.</p><p class="mut">Nói chưa đúng cũng được tính. Máy không có micro thì em nhờ người lớn mở bài này bằng Chrome trên máy khác.</p></div>`);
+  M().append(nut("🎤 Nói các câu đã bỏ qua","go",()=>{const x=Array.from({length:soCau(u,b)},(y,z)=>B.dang.noi&&B.dang.noi[z]);B.dang.noi=x.map(y=>y??null);B.dang.vong=1;B.dang.i=B.dang.noi.indexOf(null);luu();lamCau()}),
+    nut("Để lần sau","go phu",()=>{go("Bài tập");moUnit(u)}));scrollTo(0,0)}
 async function ketQua(){
   giaoDien(1);clearTimeout(henPhat);
+  const daNoi=(B.dang.noi||[]).filter(x=>x!=null).length,can=canNoi(B.dang.u,B.dang.b);
+  if(can&&daNoi<can&&B.cao[B.dang.u+"-"+B.dang.b]==null)return noiThem(daNoi,can);
   const {u,b,kq,id}=B.dang,d=kq.reduce((a,x)=>a+x,0),n=soCau(u,b);let them;
   if(THAT){B.cho.push({id,unit:u,bai:b,kq,noi:B.dang.noi||[]});B.dang=null;luu();
     const ma=KHO,k=document.createElement("div");k.className="card";k.innerHTML=`<p style="text-align:center">Đang gửi bài cho cô...</p>`;M().replaceChildren(k);
