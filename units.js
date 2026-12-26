@@ -10,21 +10,21 @@ const UNITS={9:{bia:"store",bai:[
  {nghe:"yams",chon:["yams","yogurt","yoyos"]},
  {nghe:"yoyos",chon:["yoyos","yams","yogurt"]},
  {nghe:"yogurt",chon:["yogurt","yams","yoyos"]}]},
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"yams",mau:"_ams",dung:"yams",chon:["y","s","k"],doc:"yams"},
  {tranh:"yogurt",mau:"_ogurt",dung:"yogurt",chon:["y","z","v"],doc:"yogurt"}]}]},
 // Bài 2
 {ten:"Hoàn thành từ",phan:[
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"yams",mau:"ya_s",dung:"yams",chon:["m","n","l"],doc:"yams"},
  {tranh:"yoyos",mau:"yo-_os",dung:"yo-yos",chon:["y","j","w"],doc:"yoyos"},
  {tranh:"yogurt",mau:"yo_urt",dung:"yogurt",chon:["g","k","d"],doc:"yogurt"}]},
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"yams",nghe:"yams",mau:"_a_s",dung:"yams",chu:["y","m","k"],doc:"yams"},
  {tranh:"yoyos",nghe:"yoyos",mau:"_o-_os",dung:"yo-yos",chu:["y","y","s"],doc:"yoyos"}]}]},
 // Bài 3
 {ten:"Nghe câu",phan:[
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"yogurt",nghe:"yogurt",mau:"_o_urt",dung:"yogurt",chu:["y","g","s"],doc:"yogurt"}]},
 {ten:"Nghe câu, chọn tranh",kieu:"tranh",cau:[
  {nghe:"wyogurt",chon:["yogurt","yams","yoyos"]},
@@ -74,21 +74,21 @@ const UNITS={9:{bia:"store",bai:[
  {nghe:"zoo",chon:["zoo","zebra","zebu"]},
  {nghe:"zebra",chon:["zebra","zebu","zoo"]},
  {nghe:"zebu",chon:["zebu","zoo","zebra"]}]},
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"zoo",mau:"_oo",dung:"zoo",chon:["z","s","k"],doc:"zoo"},
  {tranh:"zebra",mau:"_ebra",dung:"zebra",chon:["z","s","t"],doc:"zebra"}]}]},
 // Bài 2
 {ten:"Hoàn thành từ",phan:[
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"zebu",mau:"_ebu",dung:"zebu",chon:["z","s","k"],doc:"zebu"},
  {tranh:"zebra",mau:"ze_ra",dung:"zebra",chon:["b","d","m"],doc:"zebra"},
  {tranh:"zoo",mau:"z_o",dung:"zoo",chon:["o","a","e"],doc:"zoo"}]},
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"zebu",nghe:"zebu",mau:"_e_u",dung:"zebu",chu:["z","b","s"],doc:"zebu"},
  {tranh:"zebra",nghe:"zebra",mau:"_eb_a",dung:"zebra",chu:["z","r","s"],doc:"zebra"}]}]},
 // Bài 3
 {ten:"Nghe câu",phan:[
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"zoo",nghe:"zoo",mau:"_o_",dung:"zoo",chu:["z","o","s"],doc:"zoo"}]},
 {ten:"Nghe câu, chọn tranh",kieu:"tranh",cau:[
  {nghe:"that_zebra",chon:["zebra","zebu","zoo"]},
@@ -139,21 +139,21 @@ const UNITS={9:{bia:"store",bai:[
  {nghe:"sliding",chon:["sliding","riding","driving"]},
  {nghe:"riding",chon:["riding","driving","sliding"]},
  {nghe:"driving",chon:["driving","sliding","riding"]}]},
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"riding",mau:"r_ding",dung:"riding",chon:["i","a","e"],doc:"riding"},
  {tranh:"sliding",mau:"sl_ding",dung:"sliding",chon:["i","o","a"],doc:"sliding"}]}]},
 // Bài 2
 {ten:"Hoàn thành từ",phan:[
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"driving",mau:"dr_ving",dung:"driving",chon:["i","a","e"],doc:"driving"},
  {tranh:"sliding",mau:"s_iding",dung:"sliding",chon:["l","n","r"],doc:"sliding"},
  {tranh:"riding",mau:"_iding",dung:"riding",chon:["r","w","l"],doc:"riding"}]},
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"riding",nghe:"riding",mau:"r_d_ng",dung:"riding",chu:["i","i","a"],doc:"riding"},
  {tranh:"driving",nghe:"driving",mau:"d_i_ing",dung:"driving",chu:["r","v","l"],doc:"driving"}]}]},
 // Bài 3
 {ten:"Nghe câu",phan:[
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"sliding",nghe:"sliding",mau:"s_i_ing",dung:"sliding",chu:["l","d","r"],doc:"sliding"}]},
 {ten:"Nghe câu, chọn tranh",kieu:"tranh",cau:[
  {nghe:"they_slide",chon:["sliding","bikes","cars"]},
@@ -203,21 +203,21 @@ const UNITS={9:{bia:"store",bai:[
  {nghe:"grapes",chon:["grapes","cake","table"]},
  {nghe:"cake",chon:["cake","table","grapes"]},
  {nghe:"table",chon:["table","grapes","cake"]}]},
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"cake",mau:"c_ke",dung:"cake",chon:["a","i","o"],doc:"cake"},
  {tranh:"table",mau:"t_ble",dung:"table",chon:["a","o","u"],doc:"table"}]}]},
 // Bài 2
 {ten:"Hoàn thành từ",phan:[
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"grapes",mau:"gr_pes",dung:"grapes",chon:["a","i","o"],doc:"grapes"},
  {tranh:"cake",mau:"ca_e",dung:"cake",chon:["k","v","m"],doc:"cake"},
  {tranh:"table",mau:"_able",dung:"table",chon:["t","c","f"],doc:"table"}]},
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"cake",nghe:"cake",mau:"_a_e",dung:"cake",chu:["c","k","g"],doc:"cake"},
  {tranh:"table",nghe:"table",mau:"t_b_e",dung:"table",chu:["a","l","o"],doc:"table"}]}]},
 // Bài 3
 {ten:"Nghe câu",phan:[
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"grapes",nghe:"grapes",mau:"g_a_es",dung:"grapes",chu:["r","p","b"],doc:"grapes"}]},
 {ten:"Nghe câu, chọn tranh",kieu:"tranh",cau:[
  {nghe:"cake_table",chon:["cake_table","grapes_table","table"]},
@@ -268,20 +268,20 @@ const UNITS={9:{bia:"store",bai:[
  {nghe:"thirteen",chon:["n13","n14","n11"]},
  {nghe:"fourteen",chon:["n14","n15","n13"]},
  {nghe:"fifteen",chon:["n15","n14","n11"]}]},
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"n11",mau:"eleve_",dung:"eleven",chon:["n","m","t"],doc:"eleven"}]}]},
 // Bài 2
 {ten:"Hoàn thành từ",phan:[
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"n13",mau:"thirtee_",dung:"thirteen",chon:["n","m","d"],doc:"thirteen"},
  {tranh:"n14",mau:"_ourteen",dung:"fourteen",chon:["f","p","t"],doc:"fourteen"},
  {tranh:"n15",mau:"fi_teen",dung:"fifteen",chon:["f","v","s"],doc:"fifteen"}]},
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"n11",nghe:"eleven",mau:"e_eve_",dung:"eleven",chu:["l","n","r"],doc:"eleven"},
  {tranh:"n15",nghe:"fifteen",mau:"_iftee_",dung:"fifteen",chu:["f","n","m"],doc:"fifteen"}]}]},
 // Bài 3
 {ten:"Nghe câu",phan:[
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"n14",nghe:"fourteen",mau:"four_ee_",dung:"fourteen",chu:["t","n","d"],doc:"fourteen"}]},
 {ten:"Nghe câu, chọn tranh",kieu:"tranh",cau:[
  {nghe:"its13",chon:["s13","s15","s14"]},
@@ -334,21 +334,21 @@ const UNITS={9:{bia:"store",bai:[
  {nghe:"brother",chon:["brother","sister","grandmother"]},
  {nghe:"sister",chon:["sister","grandmother","brother"]},
  {nghe:"grandmother",chon:["grandmother","brother","sister"]}]},
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"brother",mau:"_rother",dung:"brother",chon:["b","d","m"],doc:"brother"},
  {tranh:"sister",mau:"sist_r",dung:"sister",chon:["e","a","i"],doc:"sister"}]}]},
 // Bài 2
 {ten:"Hoàn thành từ",phan:[
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"sister",mau:"_ister",dung:"sister",chon:["s","z","t"],doc:"sister"},
  {tranh:"brother",mau:"broth_r",dung:"brother",chon:["e","a","o"],doc:"brother"},
  {tranh:"grandmother",mau:"grandmoth_r",dung:"grandmother",chon:["e","a","u"],doc:"grandmother"}]},
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"sister",nghe:"sister",mau:"sis__r",dung:"sister",chu:["t","e","a"],doc:"sister"},
  {tranh:"brother",nghe:"brother",mau:"broth__",dung:"brother",chu:["e","r","a"],doc:"brother"}]}]},
 // Bài 3
 {ten:"Nghe câu",phan:[
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"grandmother",nghe:"grandmother",mau:"grand_oth_r",dung:"grandmother",chu:["m","e","n"],doc:"grandmother"}]},
 {ten:"Nghe câu, chọn tranh",kieu:"tranh",cau:[
  {nghe:"my_sister",chon:["sister","brother","grandmother"]},
@@ -398,21 +398,21 @@ const UNITS={9:{bia:"store",bai:[
  {nghe:"shirts",chon:["shirts","shoes","shorts"]},
  {nghe:"shoes",chon:["shoes","shorts","shirts"]},
  {nghe:"shorts",chon:["shorts","shirts","shoes"]}]},
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"shoes",mau:"_oes",dung:"shoes",chon:["sh","ch","th"],doc:"shoes"},
  {tranh:"shirts",mau:"_irts",dung:"shirts",chon:["sh","ch","th"],doc:"shirts"}]}]},
 // Bài 2
 {ten:"Hoàn thành từ",phan:[
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"shorts",mau:"_orts",dung:"shorts",chon:["sh","ch","th"],doc:"shorts"},
  {tranh:"shirts",mau:"sh_rts",dung:"shirts",chon:["i","a","o"],doc:"shirts"},
  {tranh:"shoes",mau:"sh_es",dung:"shoes",chon:["o","a","u"],doc:"shoes"}]},
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"shoes",nghe:"shoes",mau:"__oes",dung:"shoes",chu:["s","h","c"],doc:"shoes"},
  {tranh:"shorts",nghe:"shorts",mau:"__orts",dung:"shorts",chu:["s","h","t"],doc:"shorts"}]}]},
 // Bài 3
 {ten:"Nghe câu",phan:[
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"shirts",nghe:"shirts",mau:"__irts",dung:"shirts",chu:["s","h","c"],doc:"shirts"}]},
 {ten:"Nghe câu, chọn tranh",kieu:"tranh",cau:[
  {nghe:"where_shoes",chon:["shoes","shirts","shorts"]},
@@ -462,21 +462,21 @@ const UNITS={9:{bia:"store",bai:[
  {nghe:"tent",chon:["tent","teapot","blanket"]},
  {nghe:"teapot",chon:["teapot","blanket","tent"]},
  {nghe:"blanket",chon:["blanket","tent","teapot"]}]},
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"tent",mau:"_ent",dung:"tent",chon:["t","d","k"],doc:"tent"},
  {tranh:"teapot",mau:"_eapot",dung:"teapot",chon:["t","d","p"],doc:"teapot"}]}]},
 // Bài 2
 {ten:"Hoàn thành từ",phan:[
-{ten:"Complete the words",kieu:"chu",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"chu",cau:[
  {tranh:"blanket",mau:"blanke_",dung:"blanket",chon:["t","k","d"],doc:"blanket"},
  {tranh:"tent",mau:"ten_",dung:"tent",chon:["t","k","m"],doc:"tent"},
  {tranh:"teapot",mau:"tea_ot",dung:"teapot",chon:["p","b","t"],doc:"teapot"}]},
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"tent",nghe:"tent",mau:"_en_",dung:"tent",chu:["t","t","d"],doc:"tent"},
  {tranh:"teapot",nghe:"teapot",mau:"_ea_ot",dung:"teapot",chu:["t","p","b"],doc:"teapot"}]}]},
 // Bài 3
 {ten:"Nghe câu",phan:[
-{ten:"Complete the words",kieu:"ghep",cau:[
+{ten:"Điền chữ còn thiếu",kieu:"ghep",cau:[
  {tranh:"blanket",nghe:"blanket",mau:"_lanke_",dung:"blanket",chu:["b","t","d"],doc:"blanket"}]},
 {ten:"Nghe câu, chọn tranh",kieu:"tranh",cau:[
  {nghe:"teapot_on",chon:["teapot_table","blanket_tent","blanket"]},
@@ -507,8 +507,8 @@ const UNITS={9:{bia:"store",bai:[
  {tranh:"blanket_tent",nghe:"q_blanket",lai:1,hoi:"Em tập hỏi nhé:",dung:"Is the blanket near the tent?",chinh:"blanket",doc:"q_blanket"},
  {tranh:"teapot_table",nghe:"q_teapot",lai:1,hoi:"Em tập hỏi nhé:",dung:"Is the teapot near the table?",chinh:"teapot",doc:"q_teapot"}]},
 {ten:"Nghe câu hỏi và trả lời",kieu:"noi",cau:[
- {tranh:"blanket_tent",nghe:"q_blanket",hoi:"Is the blanket near the tent?",dung:"No, it isn't. It's in the tent.",chinh:"tent",doc:"no_tent"},
- {tranh:"teapot_table",nghe:"q_teapot",hoi:"Is the teapot near the table?",dung:"No, it isn't. It's on the table.",chinh:"table",doc:"no_table"}]}]},
+ {tranh:"blanket_tent",nghe:"q_blanket",hoi:"Is the blanket near the tent?",dung:"It's in the tent.",chinh:"tent",doc:"its_in"},
+ {tranh:"teapot_table",nghe:"q_teapot",hoi:"Is the teapot near the table?",dung:"It's on the table.",chinh:"table",doc:"its_on"}]}]},
 // Bài 7
 {ten:"Luyện nói 2: The tent is",phan:[
 {ten:"Nghe và nói lại",kieu:"noi",cau:[

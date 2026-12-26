@@ -72,8 +72,8 @@ body.cho{color-scheme:light;--bg:#ffe9a3;--card:#fffaf0;--ink:#4a2c12;--mut:#7a5
 @media(prefers-reduced-motion:reduce){.cho *{animation:none!important}}
 </style></head><body><div class="app"><nav id="menu"></nav><div class="wrap"><header>TIẾNG ANH MS TRINH</header><div class="mai"></div>
 <div class="demo" id="demo">Bản mẫu: học sinh và số liệu đều là giả. Xu làm bài chỉ lưu trên máy này.</div><main id="m"></main></div></div>
-<script src="cau-hinh.js?v=5"></script>
-<script src="units.js?v=5"></script>
+<script src="cau-hinh.js?v=6"></script>
+<script src="units.js?v=6"></script>
 <script>
 // cau-hinh.js có địa chỉ máy chủ Google thì trang chạy thật (đăng nhập, ghi xu vào bảng). Không có thì là bản mẫu với dữ liệu giả dưới đây.
 const MAY_CHU=window.MAY_CHU||"", THAT=!!MAY_CHU;
@@ -185,6 +185,8 @@ function lamCau(){
   if(c.tranh)k.insertAdjacentHTML("beforeend",`<img class="hinh" src="${tep(u,c.tranh+".jpg")}" alt="">`);
   if(c.hoi&&p.kieu!="noi"){const h=document.createElement("div");h.className="hoi";if(c.nghe)h.append(loa(c.nghe,"loa nho"));h.append(c.hoi);k.append(h)}
   else if(c.nghe)k.append(loa(c.nghe,p.kieu=="ghep"||p.kieu=="noi"?"loa vua":"loa"));
+  // Câu chưa có tiếng thì vẫn có nút loa để em nghe từ hoặc cả câu trước khi trả lời.
+  const ngheThem=c.nghe||p.kieu=="noi"?null:c.doc;if(ngheThem)k.append(loa(ngheThem,"loa vua"));
   const bao=document.createElement("div");bao.className="bao";bao.setAttribute("role","status");
   const dung=()=>{if(xong)return;xong=true;bao.textContent=lanDau?["Giỏi lắm! ⭐","Tuyệt vời! ⭐","Em làm tốt lắm! ⭐"][i%3]:"Đúng rồi!";bao.classList.add("vui");chucMung(36);phat(u,c.doc||c.nghe,650);
     dau.querySelectorAll(".vach i")[i].className="xong";
@@ -217,39 +219,52 @@ function lamCau(){
       if(v==c.chon[0]){b.classList.add("dung");if(mau)mau.innerHTML=c.mau.replace("_",`<u>${v}</u>`);dung()}else{b.classList.add("sai");b.disabled=true;sai()}});o.append(b)});
     k.append(o)}
   if(p.kieu!="noi")k.append(bao);M().replaceChildren(k);scrollTo(0,0);
-  if(c.nghe)phat(u,c.nghe)}
+  if(c.nghe)phat(u,c.nghe);else if(p.kieu=="chu")phat(u,ngheThem)}
 // ===== PHẦN NÓI =====
 // Máy tính: vừa ghi âm vừa nhận giọng. Điện thoại không cho hai việc cùng lúc, nên ưu tiên nhận giọng để chấm.
 const NhanGiong=window.SpeechRecognition||window.webkitSpeechRecognition;
 const DIDONG=/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
-const SO_CHU={11:"eleven",12:"twelve",13:"thirteen",14:"fourteen",15:"fifteen",16:"sixteen",17:"seventeen",18:"eighteen",19:"nineteen",20:"twenty"};
+const SO_CHU={10:"ten",11:"eleven",12:"twelve",13:"thirteen",14:"fourteen",15:"fifteen",16:"sixteen",17:"seventeen",18:"eighteen",19:"nineteen",20:"twenty"};
 // Máy nhận giọng hay viết số bằng chữ số, tách "teapot" thành hai từ, viết "that is" thay cho "that's". Đưa về một dạng trước khi chấm.
-const tuNoi=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/\d+/g,m=>SO_CHU[m]||m).replace(/\btea pot/g,"teapot").replace(/\b(?:z|zee|see|the) ?boo\b|\bzeebu\b/g,"zebu")
-  .replace(/\b(he|she|it|that) is\b/g,"$1's").replace(/\b(we|they) are\b/g,"$1're").replace(/\bdo not\b/g,"don't").replace(/\bis not\b/g,"isn't").replace(/\b(he|she|it|that)'s not\b/g,"$1 isn't").replace(/\byo[- ]?yo'?s?\b/g,m=>/s$/.test(m)?"yoyos":"yoyo").replace(/yoghurts?|yogurts/g,"yogurt").replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
-// Điểm = phần trăm số từ đúng thứ tự, thang 10. Thiếu từ chính thì tối đa 5.
-function chamNoi(cau,chinh,nghe){
-  const a=tuNoi(cau),b=tuNoi(nghe),L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+const tuNoi=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/\d+/g,m=>SO_CHU[m]||m).replace(/\btea (?=pot|port|part)/g,"tea").replace(/\b(?:z|zee|see|the) ?boo\b|\bzeebu\b/g,"zebu")
+  .replace(/\b(he|she|it|that) is\b/g,"$1's").replace(/\b(we|they) are\b/g,"$1're").replace(/\bdo not\b/g,"don't").replace(/\bis not\b/g,"isn't").replace(/\b(he|she|it|that)'s not\b/g,"$1 isn't").replace(/\byo[- ]?yo'?s?\b/g,m=>/s$/.test(m)?"yoyos":"yoyo").replace(/yoghurts?|yogurts/g,"yogurt").replace(/[^a-z0-9' ]/g," ").split(/\s+/).filter(Boolean);
+// Từ chính nghe gần giống vẫn được nhận, vì giọng trẻ em hay bị máy viết nhầm: yams thành jams, thirteen thành 30.
+const GAN={yams:["james","yum","yums"],yogurt:["yoga"],zebu:["zebo","zeebo","zibu","zippo","debut","zevu"],zoo:["zoom","zoos","zo","zu","sue"],riding:["writing"],grapes:["crepes"],shoes:["shows","choose"],shirts:["shut","shuts"],there:["their"],
+ grandmother:["grandma"],teapot:["teapart","teaparty"],thirteen:["30","thirty"],fourteen:["40","forty"],fifteen:["50","fifty"],sixteen:["60","sixty"],nineteen:["90","ninety"]};
+function ganGiong(nghe,dung){
+  if((GAN[dung]||[]).includes(nghe))return true;
+  if(dung.length<4||nghe.length<3||Math.abs(nghe.length-dung.length)>1)return false;
+  let i=0;while(i<nghe.length&&nghe[i]==dung[i])i++;
+  const x=nghe.slice(i),y=dung.slice(i);return x.slice(1)==y.slice(1)||x.slice(1)==y||x==y.slice(1)}
+// Điểm = phần trăm số từ đúng thứ tự, thang 10. Từ chính gần giống: tối đa 8. Thiếu từ chính: tối đa 5. "khac" là các từ khác của unit, không được nhận thay (shirts và shorts).
+function chamNoi(cau,chinh,nghe,khac=[]){
+  const a=tuNoi(cau),tc=tuNoi(chinh)[0];let b=tuNoi(nghe),gan=false;
+  if(!b.includes(tc))b=b.map(w=>!khac.includes(w)&&ganGiong(w,tc)?(gan=true,tc):w);
+  const L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
   for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]==b[j]?1+L[i+1][j+1]:Math.max(L[i+1][j],L[i][j+1]);
   const co=[];for(let i=0,j=0;i<a.length;){if(j<b.length&&a[i]==b[j]){co.push(true);i++;j++}else if(j<b.length&&L[i][j+1]>=L[i+1][j])j++;else{co.push(false);i++}}
   let d=Math.round(co.filter(Boolean).length/a.length*10);
-  if(!b.includes(tuNoi(chinh)[0]))d=Math.min(d,5);
+  if(gan)d=Math.min(d,8);if(!b.includes(tc))d=Math.min(d,5);
   return {d,co}}
+const tuKhac=(u,c)=>["where",...UNITS[u].bai.flatMap(b=>b.phan.flatMap(p=>p.kieu=="noi"?p.cau.map(x=>tuNoi(x.chinh)[0]):[]))].filter(w=>w!=tuNoi(c.chinh)[0]);
 let huyNoi=null;
 function lamNoi(k,bao,u,i,c,tong){
   const khung=c.dung.replace(c.chinh,"____"),hoi=document.createElement("div"),goi=document.createElement("div"),mic=nut("🎤 Bấm để nói","mic",noi),sau=document.createElement("div");
   hoi.className="hoi";hoi.textContent=c.hoi;goi.className="goi";goi.textContent=c.lai?c.dung:khung;sau.className="cap";
-  k.append(hoi,goi,mic,bao,sau);bao.textContent=c.lai?"Nghe rồi nói lại nhé.":c.nghe?"Nghe câu hỏi, nhìn tranh rồi trả lời nhé.":"Nhìn tranh rồi nói cả câu nhé.";
+  k.append(hoi,goi,mic,bao,sau);bao.textContent=c.lai?"Nghe rồi nói lại nhé.":c.nghe?"Nghe câu hỏi rồi trả lời nhé.":"Nhìn tranh rồi nói cả câu nhé.";
   let lan=0,cao=-1,ban=null,dangNoi=null,loi=0;
   const chuaCham=t=>{mic.hidden=true;bao.textContent=t;hien(false)};
-  function hien(coDiem){
+  function hien(coDiem,dau){
     sau.replaceChildren();
     if(ban)sau.append(nut("▶ Nghe giọng em","go phu",()=>{if(tieng)tieng.pause();tieng=new Audio(ban);tieng.play().catch(()=>{})}));
-    sau.append(nut("🔊 Nghe câu mẫu","go phu",()=>phat(u,c.doc)));
-    const n=nut(coDiem?(i+1<tong?"Câu tiếp theo":"Xem kết quả"):"Bỏ qua câu này","go",()=>{
+    if(!dau)sau.append(nut("🔊 Nghe câu mẫu","go phu",()=>phat(u,c.doc)));
+    const n=nut(coDiem?(i+1<tong?"Câu tiếp theo":"Xem kết quả"):"Bỏ qua câu này",dau?"go phu":"go",()=>{
       dung();B.dang.kq[i]=cao>=7?1:0;(B.dang.noi=B.dang.noi||[]).push(cao<0?null:cao);B.dang.i=i+1;luu();if(ban)URL.revokeObjectURL(ban);lamCau()});
     n.style.gridColumn="1/-1";sau.append(n)}
   function dung(){if(dangNoi)dangNoi.huy()}
   huyNoi=dung;
+  // Em ngại nói vẫn bỏ qua được ngay từ đầu.
+  hien(false,true);
   if(!NhanGiong)return chuaCham("Trình duyệt này chưa chấm được giọng nói. Em mở bằng Chrome nhé.");
   async function noi(){
     if(dangNoi){dangNoi.xong();return}
@@ -278,7 +293,7 @@ function lamNoi(k,bao,u,i,c,tong){
       if(/not-allowed|service-not-allowed|audio-capture/.test(lyDo))return chuaCham("Chưa dùng được micro. Em nhờ người lớn cho phép micro rồi mở lại trang.");
       const ds=cauNghe.length?cauNghe:tam?[tam]:[];mic.textContent="🎤 Nói lại";
       if(!ds.length){loi++;bao.textContent=lyDo=="network"?"Chưa chấm được vì mạng yếu. Em thử lại nhé.":"Cô chưa nghe rõ. Em nói to hơn và thử lại nhé.";if(loi>1||cao>=0)hien(cao>=0);return}
-      const kq=ds.map(t=>chamNoi(c.dung,c.chinh,t)).reduce((a,b)=>b.d>a.d?b:a);
+      const kq=ds.map(t=>chamNoi(c.dung,c.chinh,t,tuKhac(u,c))).reduce((a,b)=>b.d>a.d?b:a);
       lan++;cao=Math.max(cao,kq.d);
       goi.replaceChildren(...c.dung.split(" ").flatMap((w,z)=>{const e=document.createElement("span");e.textContent=w;e.className=kq.co[z]?"co":"thieu";return [e," "]}));
       const het3=lan>=3||cao>=10;mic.hidden=het3;
