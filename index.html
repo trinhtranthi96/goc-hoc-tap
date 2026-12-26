@@ -64,14 +64,14 @@ const P={
 "Điểm danh":["📅",()=>card(`Có mặt ${comat}/${S.dd.length} buổi`,S.dd.map(x=>li("Buổi "+x[0],x[1],x[1]=="Có mặt"?"":"x")).join(""))],
 "Nhận xét":["💬",()=>nx(S.nx)],
 "Học phí":["💳",()=>card(no.length?`Còn ${no.length} tháng chưa đóng`:"Đã đóng đủ",S.hp.map(x=>li(`${x[0]}<br><b>${x[1].toLocaleString("vi-VN")}đ</b>`,x[2]?"Đã đóng":"Chưa đóng",x[2]?"":"x")).join(""))]};
-// ===== BÀI TẬP: 5 câu đúng ngay lần đầu = 1 xu, phần nói từ 7 điểm trở lên (tốt nhất trong 3 lần) tính là đúng, làm lại chỉ cộng phần cao hơn lần trước =====
+// ===== BÀI TẬP: mỗi unit có nhiều bài ngắn, làm xong một bài được 1 xu, làm lại không cộng thêm. Phần nói từ 7 điểm trở lên (tốt nhất trong 3 lần) tính là đúng =====
 let KHO="gocHocTap.baiTap.v1";
-const TRONG=()=>({cao:{},xu:[],dang:null,cho:[],ban:0});let B=TRONG();                       // cao: số câu đúng cao nhất của từng unit; dang: bài đang làm dở
+const TRONG=()=>({cao:{},xu:[],dang:null,cho:[],ban:0});let B=TRONG();                       // cao: số câu đúng cao nhất của từng bài, khóa là "unit-bài"; dang: bài đang làm dở
 const doc=()=>{B=TRONG();try{Object.assign(B,JSON.parse(localStorage.getItem(KHO)||"{}"))}catch(e){}
-  if(B.ban!=2){if(!THAT)for(const u in B.cao)B.cao[u]=Math.round(B.cao[u]*30/18);B.ban=2}   // điểm cũ tính trên 18 câu
-  if(B.dang&&(!UNITS[B.dang.u]||B.dang.n!=soCau(B.dang.u)))B.dang=null};                    // bài làm dở theo bộ câu cũ: làm lại từ đầu
+  if(B.ban!=3){B=TRONG();B.ban=3}                                          // kết quả của bản cũ (30 câu một lượt) không dùng nữa
+  if(B.dang&&(!UNITS[B.dang.u]||!UNITS[B.dang.u].bai[B.dang.b-1]))B.dang=null};
 const luu=()=>{try{localStorage.setItem(KHO,JSON.stringify(B))}catch(e){}};
-const MOI_XU=5, tinhXu=d=>Math.floor(d/MOI_XU), soCau=u=>UNITS[u].phan.reduce((a,p)=>a+p.cau.length,0);
+const XU_BAI=1, phanCua=(u,b)=>UNITS[u].bai[b-1].phan, soCau=(u,b)=>phanCua(u,b).reduce((a,p)=>a+p.cau.length,0), daXong=u=>UNITS[u].bai.filter((x,i)=>B.cao[u+"-"+(i+1)]!=null).length;
 let xuGoc=S.xu;
 function capNhatXu(){
   if(THAT){tong=S.tong;xuThang=S.xuThang}else{S.xu=[...B.xu,...xuGoc];tong=xuThang=S.xu.reduce((a,x)=>a+x[2],0)}
@@ -103,33 +103,36 @@ let dangGui=null;
 function guiCho(){return dangGui||(dangGui=(async()=>{await null;let them=0;try{while(TK&&B.cho.length){const bai=B.cho[0],ma=KHO,k=await goi("nopBai",...TK,bai);if(ma!=KHO)break;them=k.them;B.cho.shift();luu();nhanHoSo(k.hoSo)}return them}finally{dangGui=null}})())}
 const tep=(u,ten)=>`unit${u}/${ten}`;
 // Chỉ dùng cho bản mẫu. Link thật cộng xu trong hàm nopBai_ trên Google.
-function congDiem(u,dung){
-  const truoc=B.cao[u]||0, them=Math.max(0,tinhXu(dung)-tinhXu(truoc));
-  B.cao[u]=Math.max(truoc,dung);
-  if(them){const n=new Date();B.xu.unshift([String(n.getDate()).padStart(2,"0")+"/"+String(n.getMonth()+1).padStart(2,"0"),"Bài tập Unit "+u,them])}
+function congDiem(u,b,dung){
+  const k=u+"-"+b, them=B.cao[k]==null?XU_BAI:0;
+  B.cao[k]=Math.max(B.cao[k]||0,dung);
+  if(them){const n=new Date();B.xu.unshift([String(n.getDate()).padStart(2,"0")+"/"+String(n.getMonth()+1).padStart(2,"0"),`Bài tập Unit ${u} - Bài ${b}`,them])}
   B.dang=null;luu();capNhatXu();return them}
 const M=()=>document.getElementById("m");
 const tron=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const nut=(chu,lop,lam)=>{const b=document.createElement("button");b.className=lop;b.innerHTML=chu;b.onclick=lam;return b};
 let tieng=null;
 function phat(u,ten){if(tieng)tieng.pause();tieng=new Audio(tep(u,ten+".mp3"));tieng.play().catch(()=>{})}
-function dsBai(){return card("✏️ Bài tập Tiếng Anh 2 – Học kỳ 2",`<p class="mut" style="margin:0">Cứ ${MOI_XU} câu đúng được 1 xu. Phần nói được chấm trên thang 10, từ 7 điểm là đúng.</p>`+Object.keys(TEN_UNIT).map(u=>{
-  const co=UNITS[u],d=B.cao[u];
-  return `<button class="unit" ${co?`onclick="moBai(${u})"`:"disabled"}><i>${u}</i><div><b>${TEN_UNIT[u]}</b><span class="mut">${!co?"Sắp có":B.dang&&B.dang.u==u?"Đang làm dở, bấm để làm tiếp":d==null?soCau(u)+" câu, chưa làm":`Cao nhất ${d}/${soCau(u)} câu đúng`}</span></div>${d!=null?`<span class="tag">🪙 ${tinhXu(d)}/${soCau(u)/MOI_XU}</span>`:""}</button>`}).join(""))
+function dsBai(){return card("✏️ Bài tập Tiếng Anh 2 – Học kỳ 2",`<p class="mut" style="margin:0">Mỗi unit có nhiều bài ngắn. Làm xong mỗi bài được ${XU_BAI} xu.</p>`+Object.keys(TEN_UNIT).map(u=>{
+  const co=UNITS[u],d=co?daXong(u):0,n=co?co.bai.length:0;
+  return `<button class="unit" ${co?`onclick="moUnit(${u})"`:"disabled"}><i>${u}</i><div><b>${TEN_UNIT[u]}</b><span class="mut">${!co?"Sắp có":d?`Đã xong ${d}/${n} bài`:n+" bài ngắn, chưa làm"}</span></div>${d?`<span class="tag">🪙 ${d*XU_BAI}/${n*XU_BAI}</span>`:""}</button>`}).join(""))
   +(!THAT&&(B.xu.length||B.dang||Object.keys(B.cao).length)?`<button class="go phu" onclick="xoaThu()">Xóa kết quả làm thử</button>`:"")}
-function xoaThu(){B=TRONG();B.ban=2;luu();capNhatXu();go("Bài tập")}
-function moBai(u){
-  if(B.dang&&B.dang.u==u){lamCau();return}
-  M().innerHTML=card("Unit "+u+": "+TEN_UNIT[u],`<img class="bia" src="${tep(u,UNITS[u].bia+".jpg")}" alt=""><p>${UNITS[u].phan.map((p,i)=>`${i+1}. ${p.ten}`).join("<br>")}</p>`);
-  M().firstChild.append(nut("Bắt đầu","go",()=>{B.dang={u,i:0,n:soCau(u),kq:[],id:Date.now().toString(36)+Math.random().toString(36).slice(2,10)};luu();lamCau()}),nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
+function xoaThu(){B=TRONG();B.ban=3;luu();capNhatXu();go("Bài tập")}
+function moUnit(u){
+  M().innerHTML=card("Unit "+u+": "+TEN_UNIT[u],`<img class="bia" src="${tep(u,UNITS[u].bia+".jpg")}" alt="">`+UNITS[u].bai.map((x,i)=>{const b=i+1,d=B.cao[u+"-"+b];
+    return `<button class="unit" onclick="moBai(${u},${b})"><i>${b}</i><div><b>Bài ${b}</b><span class="mut">${B.dang&&B.dang.u==u&&B.dang.b==b?x.ten+". Đang làm dở":x.ten}</span></div><span class="tag"${d==null?' style="background:var(--sun)"':""}>${d==null?`+${XU_BAI} xu`:`✓ ${d}/${soCau(u,b)}`}</span></button>`}).join(""));
+  M().append(nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
+function moBai(u,b){
+  if(!(B.dang&&B.dang.u==u&&B.dang.b==b)){B.dang={u,b,i:0,kq:[],id:Date.now().toString(36)+Math.random().toString(36).slice(2,10)};luu()}
+  lamCau()}
 function lamCau(){
-  const {u,i}=B.dang,ds=UNITS[u].phan.flatMap(p=>p.cau.map(c=>[p,c]));
+  const {u,b:soBai,i}=B.dang,ds=phanCua(u,soBai).flatMap(p=>p.cau.map(c=>[p,c]));
   if(i>=ds.length)return ketQua();
   const [p,c]=ds[i];let lanDau=true,xong=false;
   const k=document.createElement("div");k.className="card";
   const dau=document.createElement("div");dau.className="dau";
   dau.innerHTML=`<div class="bar"><i style="width:${i/ds.length*100}%"></i></div><b>${i+1}/${ds.length}</b>`;
-  const thoat=nut("✕","thoat",()=>go("Bài tập"));thoat.setAttribute("aria-label","Thoát, lần sau làm tiếp");dau.prepend(thoat);
+  const thoat=nut("✕","thoat",()=>{go("Bài tập");moUnit(u)});thoat.setAttribute("aria-label","Thoát, lần sau làm tiếp");dau.prepend(thoat);
   k.append(dau);k.insertAdjacentHTML("beforeend",`<h2 style="text-align:center;margin:10px 0">${p.ten}</h2>`);
   const loa=(t,l)=>{const b=nut("🔊",l,()=>phat(u,t));b.setAttribute("aria-label","Nghe lại");return b};
   if(c.tranh)k.insertAdjacentHTML("beforeend",`<img class="hinh" src="${tep(u,c.tranh+".jpg")}" alt="">`);
@@ -224,19 +227,19 @@ function lamNoi(k,bao,u,i,c,tong){
       hien(true)}}
 }
 async function ketQua(){
-  const {u,kq,id}=B.dang,d=kq.reduce((a,x)=>a+x,0),n=soCau(u);let them;
-  if(THAT){B.cho.push({id,unit:u,kq,noi:B.dang.noi||[]});B.dang=null;luu();
+  const {u,b,kq,id}=B.dang,d=kq.reduce((a,x)=>a+x,0),n=soCau(u,b);let them;
+  if(THAT){B.cho.push({id,unit:u,bai:b,kq,noi:B.dang.noi||[]});B.dang=null;luu();
     const ma=KHO,k=document.createElement("div");k.className="card";k.innerHTML=`<p style="text-align:center">Đang gửi bài cho cô...</p>`;M().replaceChildren(k);
     const thu=async()=>{try{if(dangGui)await dangGui.catch(()=>{});return await guiCho()}catch(e){return null}};
     them=await thu();if(ma!=KHO||!TK||!k.isConnected)return;
     if(them==null){k.innerHTML=`<p><b>Chưa gửi được bài.</b> Bài đã được giữ trên máy này. Em kiểm tra mạng rồi bấm gửi lại, hoặc lần sau vào lại máy sẽ tự gửi.</p>`;
-      k.append(nut("Gửi lại","go",async e=>{e.currentTarget.disabled=true;const t=await thu();if(!k.isConnected)return;if(t==null){k.querySelector(".go").disabled=false;return}veKetQua(u,kq,d,n,t)}));return}
-  }else them=congDiem(u,d);
-  veKetQua(u,kq,d,n,them)}
-function veKetQua(u,kq,d,n,them){let v=0;
-  const phan=UNITS[u].phan.map(p=>{const t=kq.slice(v,v+=p.cau.length).reduce((a,x)=>a+x,0);return li(p.ten,`${t}/${p.cau.length}`,t<p.cau.length?"x":"")}).join("");
-  M().innerHTML=card("",`<div class="pig">🐷</div><div style="text-align:center"><b>Em đúng ${d}/${n} câu!</b><div><span class="num">+${them}</span> xu</div><p class="mut">${them?`Heo của em có ${tong} xu.`:(B.cao[u]||0)>=n?"Em đã nhận đủ xu của unit này.":"Làm lại đúng nhiều câu hơn để nhận thêm xu nhé."}</p></div>`)+card("Từng phần",phan);
-  M().append(nut("Xem heo xu","go",()=>{go("Heo xu");scrollTo(0,0)}),nut("Làm lại","go phu",()=>moBai(u)));scrollTo(0,0)}
+      k.append(nut("Gửi lại","go",async e=>{e.currentTarget.disabled=true;const t=await thu();if(!k.isConnected)return;if(t==null){k.querySelector(".go").disabled=false;return}veKetQua(u,b,kq,d,n,t)}));return}
+  }else them=congDiem(u,b,d);
+  veKetQua(u,b,kq,d,n,them)}
+function veKetQua(u,b,kq,d,n,them){let v=0;
+  const ke=UNITS[u].bai[b],phan=phanCua(u,b).map(p=>{const t=kq.slice(v,v+=p.cau.length).reduce((a,x)=>a+x,0);return li(p.ten,`${t}/${p.cau.length}`,t<p.cau.length?"x":"")}).join("");
+  M().innerHTML=card("",`<div class="pig">🐷</div><div style="text-align:center"><b>Em đã xong Bài ${b}, đúng ${d}/${n} câu!</b><div><span class="num">+${them}</span> xu</div><p class="mut">${them?`Heo của em có ${tong} xu.`:"Em đã nhận xu của bài này rồi. Em làm bài khác để nhận thêm nhé."}</p></div>`)+card("Từng phần",phan);
+  M().append(...(ke?[nut(`Làm tiếp Bài ${b+1}: ${ke.ten}`,"go",()=>moBai(u,b+1))]:[]),nut("Nghỉ, xem heo xu",ke?"go phu":"go",()=>{go("Heo xu");scrollTo(0,0)}),nut("Làm lại bài này","go phu",()=>moBai(u,b)));scrollTo(0,0)}
 function go(k){if(tieng)tieng.pause();if(huyNoi){huyNoi();huyNoi=null}document.getElementById("m").innerHTML=P[k][1]();document.getElementById("menu").replaceChildren(...Object.keys(P).filter(n=>n!="Bài tập"||!THAT||S.baiTap).map(n=>{const b=document.createElement("button");b.innerHTML=`<span>${P[n][0]}</span>${n}`;if(n==k)b.className="on";b.onclick=()=>{go(n);scrollTo(0,0)};return b}))}
 if(THAT){document.getElementById("demo").remove();manDangNhap()}else{doc();capNhatXu();go(B.dang&&UNITS[B.dang.u]?"Bài tập":"Trang chủ")}
 </script></body></html>
