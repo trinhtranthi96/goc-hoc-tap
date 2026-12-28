@@ -1,0 +1,27 @@
+/* Bộ đề luyện Đọc – Viết Tiếng Anh 3 (dùng cùng de3.js) */
+.de3 .vach button{flex:1;min-width:0;height:44px;border:0;padding:0;background:none;cursor:pointer}
+.de3 .vach button i{display:grid;place-items:center;height:30px;border-radius:10px;background:#fff;border:2px solid var(--line);font:900 15px Nunito,system-ui,sans-serif;font-style:normal}
+.de3 .vach button.co i{background:var(--sun)}.de3 .vach button.nay i{background:var(--cam);border-color:var(--camdam);color:#3b1700}
+.de3 h2{margin:10px 0 2px}.de3 .viec{margin:0 0 12px;color:var(--mut)}
+.de3 .cau3{border-top:2px solid var(--line);padding:14px 0}.de3 .cau3 p{margin:0 0 10px;font-size:1.2rem}
+.de3 .hang{display:flex;gap:14px;align-items:center}.de3 .hang>div{flex:1;min-width:0}
+.de3 .hang img{width:138px;aspect-ratio:4/3;object-fit:contain;flex:none;background:#fff;border:3px solid var(--line);border-radius:16px}
+.de3 .chon{grid-template-columns:repeat(var(--cot,3),minmax(0,1fr))}
+.de3 .chon button{min-height:52px;font-size:1.15rem;padding:6px 4px;border-width:3px;border-radius:16px}
+.de3 .dang{background:var(--sun)!important;border-color:var(--camdam)!important}
+.de3 .d{background:var(--mint)!important;border-color:#1f7a45!important}.de3 .s{background:var(--pink)!important;border-color:#b42318!important}
+.de3 button:disabled{color:inherit;opacity:1;cursor:default}
+.de3 .khung{background:var(--sun);border-radius:16px;padding:12px 14px;margin:0 0 12px}.de3 .khung div{padding:3px 0}
+.de3 .doan{font-size:1.2rem;line-height:2.5}.de3 .doan .dong{line-height:2.5}
+.de3 .trong{display:inline-block;min-width:92px;min-height:44px;border:3px dashed var(--camdam);border-radius:12px;background:#fffaf0;color:inherit;font:inherit;font-weight:900;line-height:1.3;padding:4px 8px;cursor:pointer}
+.de3 .trong.chua{border-style:solid;box-shadow:0 0 0 3px #ffc93c}
+.de3 .tu button{min-height:48px;padding:6px 14px;border-width:3px;border-radius:14px;font-size:1.15rem}.de3 .tu button.dung3{opacity:.35}
+.de3 .o{min-height:66px;margin-bottom:10px}
+.de3 input{font:900 1.3rem Nunito,system-ui,sans-serif;color:var(--ink);background:#fffaf0;border:3px solid var(--camdam);border-radius:12px;height:48px;padding:0 10px;width:100%}
+.de3 .chucai{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:1.6rem;font-weight:900}
+.de3 .chucai input{width:36px;height:48px;padding:0;text-align:center;font-size:1.4rem}.de3 .chucai span{display:inline-flex;gap:3px;align-items:center}
+.de3 .viettu{display:flex;align-items:center;gap:6px;margin-top:10px}
+.de3 .gt3{margin-top:10px;padding:8px 12px;border-radius:12px;background:#fff;border-left:6px solid #1f7a45;font-size:1rem}.de3 .gt3.sai3{border-color:#b42318}
+.de3 .chan{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}.de3 .chan .go{font-size:1.1rem}
+.de3 .diem{text-align:center;font-size:4rem;line-height:1.1;font-weight:900;color:var(--gold)}
+@media(max-width:420px){.de3 .hang{gap:10px}.de3 .hang img{width:112px}.de3 .chucai{font-size:1.4rem}.de3 .chucai input{width:31px}}

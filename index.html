@@ -70,11 +70,12 @@ body.cho{color-scheme:light;--bg:#ffe9a3;--card:#fffaf0;--ink:#4a2c12;--mut:#7a5
 @keyframes lac{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
 @media(max-height:700px){.cho .loa{width:84px;height:84px}.cho .loa.vua{width:64px;height:64px}.lam .hinh{width:min(200px,56%)}.lam h2{margin:4px 0!important}.cho .mau{font-size:2.7rem;margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.cho *{animation:none!important}}
-</style></head><body><div class="app"><nav id="menu"></nav><div class="wrap"><header>TIẾNG ANH MISS TRINH</header><div class="mai"></div>
+</style><link rel="stylesheet" href="de3.css?v=1"></head><body><div class="app"><nav id="menu"></nav><div class="wrap"><header>TIẾNG ANH MISS TRINH</header><div class="mai"></div>
 <div class="demo" id="demo">Bản mẫu: học sinh và số liệu đều là giả. Xu làm bài chỉ lưu trên máy này.</div><main id="m"></main></div></div>
-<script src="cau-hinh.js?v=6"></script>
+<script src="cau-hinh.js?v=7"></script>
 <script src="units.js?v=6"></script>
 <script src="nghe6.js?v=1"></script>
+<script src="de3.js?v=1"></script>
 <script>
 // cau-hinh.js có địa chỉ máy chủ Google thì trang chạy thật (đăng nhập, ghi xu vào bảng). Không có thì là bản mẫu với dữ liệu giả dưới đây.
 const MAY_CHU=window.MAY_CHU||"", THAT=!!MAY_CHU;
@@ -111,9 +112,10 @@ function capNhatXu(){
   comat=S.dd.filter(x=>x[1]=="Có mặt").length;no=S.hp.filter(x=>!x[2])}
 // ----- Gọi Google -----
 // Gửi dạng text/plain để trình duyệt không hỏi trước (Apps Script không trả lời được câu hỏi đó).
-async function goi(ham,...a){
+const goi=(ham,...a)=>goiMay(MAY_CHU,ham,...a);
+async function goiMay(may,ham,...a){
   const dung=new AbortController(),hen=setTimeout(()=>dung.abort(),40000);let k;
-  try{const t=await fetch(MAY_CHU,{method:"POST",body:JSON.stringify({ham,a}),signal:dung.signal});k=await t.json()}
+  try{const t=await fetch(may,{method:"POST",body:JSON.stringify({ham,a}),signal:dung.signal});k=await t.json()}
   catch(e){throw new Error("Mạng yếu hoặc máy chủ đang bận. Em thử lại nhé.")}finally{clearTimeout(hen)}
   if(k.loi)throw new Error(k.loi);
   return k.kq}
@@ -161,12 +163,12 @@ function phaoGiay(n){
 const chucMung=n=>{not([523,659,784,1047],"triangle",.2);phaoGiay(n)};
 let tieng=null,henPhat=0;
 function phat(u,ten,cham=0){clearTimeout(henPhat);if(tieng)tieng.pause();const t=tieng=new Audio(tep(u,ten+".mp3"));henPhat=setTimeout(()=>t.play().catch(()=>{}),cham)}
-function dsBai(){if(THAT&&!S.baiTap)return theNghe6();   // lớp chưa có bài theo unit (lớp 6) chỉ thấy đề nghe
-  return theNghe6()+card("✏️ Bài tập Tiếng Anh 2 – Học kỳ 2",`<p class="mut" style="margin:0">Mỗi unit có nhiều bài ngắn. Làm xong mỗi bài được ${XU_BAI} xu.</p>`+Object.keys(TEN_UNIT).map(u=>{
+function dsBai(){if(THAT&&!S.baiTap)return theDe3()+theNghe6();   // lớp chưa có bài theo unit (lớp 3, lớp 6) chỉ thấy bộ đề luyện
+  return theDe3()+theNghe6()+card("✏️ Bài tập Tiếng Anh 2 – Học kỳ 2",`<p class="mut" style="margin:0">Mỗi unit có nhiều bài ngắn. Làm xong mỗi bài được ${XU_BAI} xu.</p>`+Object.keys(TEN_UNIT).map(u=>{
   const co=UNITS[u],d=co?daXong(u):0,n=co?co.bai.length:0;
   return `<button class="unit" ${co?`onclick="moUnit(${u})"`:"disabled"}><i>${u}</i><div><b>${TEN_UNIT[u]}</b><span class="mut">${!co?"Sắp có":d?`Đã xong ${d}/${n} bài`:n+" bài ngắn, chưa làm"}</span></div>${d?`<span class="tag">🪙 ${d*XU_BAI}/${n*XU_BAI}</span>`:""}</button>`}).join(""))
   +(!THAT&&(B.xu.length||B.dang||Object.keys(B.cao).length)?`<button class="go phu" onclick="xoaThu()">Xóa kết quả làm thử</button>`:"")}
-function xoaThu(){B=TRONG();B.ban=3;luu();capNhatXu();go("Bài tập")}
+function xoaThu(){DE3.forEach((d,n)=>{try{localStorage.removeItem(kho3(n))}catch(e){}});B=TRONG();B.ban=3;luu();capNhatXu();go("Bài tập")}
 function moUnit(u){
   giaoDien(1);
   M().innerHTML=card("Unit "+u+": "+TEN_UNIT[u],`<img class="bia" src="${tep(u,UNITS[u].bia+".jpg")}" alt="">`+UNITS[u].bai.map((x,i)=>{const b=i+1,d=B.cao[u+"-"+b];
@@ -329,6 +331,6 @@ function veKetQua(u,b,kq,d,n,them){let v=0;
   const ke=UNITS[u].bai[b],phan=phanCua(u,b).map(p=>{const t=kq.slice(v,v+=p.cau.length).reduce((a,x)=>a+x,0);return li(p.ten,`${t}/${p.cau.length}`,t<p.cau.length?"x":"")}).join("");
   M().innerHTML=card("",`<div class="sao" role="img" aria-label="${d} sao">${Array.from({length:n},(x,z)=>SAO(z<d)).join("")}</div><div style="text-align:center"><b>Em đã xong Bài ${b}, đúng ${d}/${n} câu!</b><div><span class="num">+${them}</span> xu</div><p class="mut">${them?`Heo của em có ${tong} xu.`:"Em đã nhận xu của bài này rồi. Em làm bài khác để nhận thêm nhé."}</p></div>`)+card("Từng phần",phan);
   M().append(...(ke?[nut(`Làm tiếp Bài ${b+1}: ${ke.ten}`,"go",()=>moBai(u,b+1))]:[]),nut("Nghỉ, xem heo xu",ke?"go phu":"go",()=>{go("Heo xu");scrollTo(0,0)}),nut("Làm lại bài này","go phu",()=>moBai(u,b)));scrollTo(0,0);chucMung(90)}
-function go(k){giaoDien(k=="Bài tập");clearTimeout(henPhat);if(tieng)tieng.pause();if(huyNoi){huyNoi();huyNoi=null}document.getElementById("m").innerHTML=P[k][1]();document.getElementById("menu").replaceChildren(...Object.keys(P).filter(n=>n!="Bài tập"||!THAT||S.baiTap||coNghe6()).map(n=>{const b=document.createElement("button");b.innerHTML=`<span>${P[n][0]}</span>${n}`;if(n==k)b.className="on";b.onclick=()=>{go(n);scrollTo(0,0)};return b}))}
+function go(k){giaoDien(k=="Bài tập");clearTimeout(henPhat);if(tieng)tieng.pause();if(huyNoi){huyNoi();huyNoi=null}document.getElementById("m").innerHTML=P[k][1]();document.getElementById("menu").replaceChildren(...Object.keys(P).filter(n=>n!="Bài tập"||!THAT||S.baiTap||coNghe6()||coDe3()).map(n=>{const b=document.createElement("button");b.innerHTML=`<span>${P[n][0]}</span>${n}`;if(n==k)b.className="on";b.onclick=()=>{go(n);scrollTo(0,0)};return b}))}
 if(THAT){document.getElementById("demo").remove();manDangNhap()}else{doc();capNhatXu();go(B.dang&&UNITS[B.dang.u]?"Bài tập":"Trang chủ")}
 </script></body></html>
