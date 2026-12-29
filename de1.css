@@ -1,0 +1,39 @@
+/* Đề thi thử Tiếng Anh 1 (lop1.html). Trang riêng, không cần đăng nhập. */
+@font-face{font-family:Nunito;font-weight:600 900;font-display:swap;src:url(chu/nunito-vietnamese.woff2) format("woff2");unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Nunito;font-weight:600 900;font-display:swap;src:url(chu/nunito-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026}
+*{box-sizing:border-box}
+body{margin:0;background:#ffe9a3;color:#4a2c12;color-scheme:light;font:700 18px/1.4 Nunito,"Arial Rounded MT Bold",system-ui,sans-serif}
+header{background:#1f7a45;color:#fff;text-align:center;font-weight:900;padding:14px 8px 10px}
+.mai{height:22px;background:repeating-linear-gradient(90deg,#f58a3c 0 30px,#fff 30px 60px)}
+main{max-width:620px;margin:auto;padding:12px 10px 32px}
+h1{font-size:1.6rem;line-height:1.2;font-weight:900;margin:8px 0 4px}h2{font-size:1.3rem;line-height:1.25;font-weight:900;margin:14px 0 2px}
+p{margin:0 0 12px}.mut{color:#7a5a3a}.giua{text-align:center}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{color:inherit;opacity:1;cursor:default}button:focus-visible{outline:3px solid #1f7a45;outline-offset:2px}
+.the{display:flex;align-items:center;width:100%;text-align:left;border:3px solid #e3b77f;background:#fffaf0;border-radius:20px;padding:12px;margin:10px 0;min-height:68px}
+.the i{flex:none;width:46px;height:46px;border-radius:14px;background:#ffc93c;display:grid;place-items:center;font:900 24px Nunito,system-ui;margin-right:12px}
+.the span{flex:1;min-width:0}.the b{display:block;font-weight:900;font-size:1.15rem}.the em{font-style:normal;flex:none;border-radius:99px;padding:2px 12px;background:#d8f5dc;margin-left:8px}.the em.x{background:#ffe0d1}
+.go{display:block;width:100%;min-height:58px;border:0;border-radius:20px;background:#f58a3c;color:#3b1700;font-weight:900;font-size:1.2rem;box-shadow:0 5px 0 #b34700;margin:14px 0 8px}.go:active{transform:translateY(3px);box-shadow:0 2px 0 #b34700}
+.go.phu{background:#fffaf0;color:#a03f00;border:3px solid #e3b77f;box-shadow:none}
+.dau{display:flex;align-items:center}.dau button{border:0;background:none;padding:0;height:46px}.thoat{width:44px;font-size:26px!important;color:#7a5a3a}
+.vach{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-gap:5px}.vach i{display:grid;place-items:center;height:32px;border-radius:10px;border:2px solid #e3b77f;background:#fff;font-style:normal;font-weight:900}
+.vach .co i{background:#ffe08a}.vach .nay i{background:#f58a3c;border-color:#b34700}
+.luoi{display:grid;grid-gap:10px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.o{border:3px solid #e3b77f;background:#fff;border-radius:16px;min-height:54px;padding:6px;font-weight:900;font-size:1.25rem;position:relative}
+.o img{display:block;height:min(24vh,150px);max-width:100%;margin:auto;object-fit:contain}
+.dang{background:#ffe08a;border-color:#b34700}.d{background:#d8f5dc;border-color:#1f7a45}.s{background:#ffe0d1;border-color:#b42318}
+.so{position:absolute;left:6px;top:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
+.m0{background:#c2410c}.m1{background:#1d4ed8}.m2{background:#15803d}.m3{background:#a21caf}
+.o .so{left:4px;top:4px}.tu .so{position:static;width:28px;height:28px;font-size:1rem;margin:0 8px 0 0}.tu{display:flex;align-items:center;justify-content:center}
+.cau{border-top:2px solid #e3b77f;padding:12px 0}.cau p.en{font-size:1.35rem;font-weight:900;margin:0 0 8px}
+.hang{display:flex;align-items:center}.hang>img{flex:none;width:112px;height:112px;object-fit:contain;background:#fff;border:3px solid #e3b77f;border-radius:16px;margin-right:12px}.hang>div{flex:1;min-width:0}
+.thieu{font-size:2.1rem;font-weight:900;line-height:1.1;margin:0 0 8px;letter-spacing:.04em}.thieu u{color:#1f7a45;text-decoration-color:#b34700}
+.trong{display:inline-block;min-width:104px;min-height:46px;border:3px dashed #b34700;border-radius:12px;background:#fffaf0;font-weight:900;padding:2px 8px;font-size:inherit}.trong.dang{border-style:solid}
+.mo{opacity:.3}
+/* Bài sắp xếp câu: các từ cách nhau bằng dấu xuyệt như trong đề thi, không có khung */
+.xuyet{font-size:1.45rem;font-weight:900;margin:0 0 6px}.xuyet button{border:0;background:none;font-weight:900;padding:8px 6px;min-height:46px;min-width:44px;text-decoration:underline;text-decoration-color:#e3b77f;text-underline-offset:6px}.xuyet .mo{text-decoration:none}
+.dong{min-height:56px;border-bottom:3px solid #4a2c12;background:#fffaf0;border-radius:10px 10px 0 0;padding:4px 6px;font-size:1.45rem}.dong button{border:0;background:none;font-weight:900;padding:6px 5px;min-height:46px;min-width:44px}.dong small{color:#7a5a3a;font-size:1rem;line-height:46px}.dong.d{border-color:#1f7a45}.dong.s{border-color:#b42318}
+.gt{margin-top:8px;padding:8px 12px;border-radius:12px;background:#fff;border-left:6px solid #1f7a45;font-size:1.05rem}.gt.sai{border-color:#b42318}
+.chan{display:grid;grid-template-columns:1fr 1.5fr;grid-gap:12px}
+.diem{font-size:4rem;line-height:1.1;font-weight:900;color:#b34700;text-align:center}.sao{font-size:2.6rem;text-align:center;line-height:1.2}.sao span{opacity:.2}.sao .r{opacity:1}
+@media(max-width:380px){.hang>img{width:92px;height:92px}.xuyet,.dong{font-size:1.25rem}}

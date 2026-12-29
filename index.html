@@ -161,8 +161,11 @@ function phaoGiay(n){
 const chucMung=n=>{not([523,659,784,1047],"triangle",.2);phaoGiay(n)};
 let tieng=null,henPhat=0;
 function phat(u,ten,cham=0){clearTimeout(henPhat);if(tieng)tieng.pause();const t=tieng=new Audio(tep(u,ten+".mp3"));henPhat=setTimeout(()=>t.play().catch(()=>{}),cham)}
-function dsBai(){if(THAT&&!S.baiTap)return theNghe6();   // lớp chưa có bài theo unit (lớp 6) chỉ thấy đề nghe
-  return theNghe6()+card("✏️ Bài tập Tiếng Anh 2 – Học kỳ 2",`<p class="mut" style="margin:0">Mỗi unit có nhiều bài ngắn. Làm xong mỗi bài được ${XU_BAI} xu.</p>`+Object.keys(TEN_UNIT).map(u=>{
+// Đề thi thử lớp 1 là trang riêng lop1.html, không cần đăng nhập. Ở đây chỉ hiện đường dẫn cho học sinh lớp 1 và tài khoản mẫu.
+const coDe1=()=>!THAT||S.ma=="MS001"||/(^|\D)1(\D|$)/.test(S.lop||"");
+const theDe1=()=>!coDe1()?"":card("📝 Đề thi thử học kì 1",`<p class="mut" style="margin:0">Tiếng Anh 1. Đọc và Viết, mỗi đề 10 điểm. Phần này chưa tính xu.</p>`+[1,2,3,4,5].map(n=>`<a class="unit" style="text-decoration:none" href="lop1.html#de-${n}"><i>${n}</i><div><b>Đề ${n}</b><span class="mut">6 bài, 26 câu</span></div></a>`).join(""));
+function dsBai(){if(THAT&&!S.baiTap)return theDe1()+theNghe6();   // lớp chưa có bài theo unit (lớp 6) chỉ thấy đề nghe
+  return theDe1()+theNghe6()+card("✏️ Bài tập Tiếng Anh 2 – Học kỳ 2",`<p class="mut" style="margin:0">Mỗi unit có nhiều bài ngắn. Làm xong mỗi bài được ${XU_BAI} xu.</p>`+Object.keys(TEN_UNIT).map(u=>{
   const co=UNITS[u],d=co?daXong(u):0,n=co?co.bai.length:0;
   return `<button class="unit" ${co?`onclick="moUnit(${u})"`:"disabled"}><i>${u}</i><div><b>${TEN_UNIT[u]}</b><span class="mut">${!co?"Sắp có":d?`Đã xong ${d}/${n} bài`:n+" bài ngắn, chưa làm"}</span></div>${d?`<span class="tag">🪙 ${d*XU_BAI}/${n*XU_BAI}</span>`:""}</button>`}).join(""))
   +(!THAT&&(B.xu.length||B.dang||Object.keys(B.cao).length)?`<button class="go phu" onclick="xoaThu()">Xóa kết quả làm thử</button>`:"")}
@@ -329,6 +332,6 @@ function veKetQua(u,b,kq,d,n,them){let v=0;
   const ke=UNITS[u].bai[b],phan=phanCua(u,b).map(p=>{const t=kq.slice(v,v+=p.cau.length).reduce((a,x)=>a+x,0);return li(p.ten,`${t}/${p.cau.length}`,t<p.cau.length?"x":"")}).join("");
   M().innerHTML=card("",`<div class="sao" role="img" aria-label="${d} sao">${Array.from({length:n},(x,z)=>SAO(z<d)).join("")}</div><div style="text-align:center"><b>Em đã xong Bài ${b}, đúng ${d}/${n} câu!</b><div><span class="num">+${them}</span> xu</div><p class="mut">${them?`Heo của em có ${tong} xu.`:"Em đã nhận xu của bài này rồi. Em làm bài khác để nhận thêm nhé."}</p></div>`)+card("Từng phần",phan);
   M().append(...(ke?[nut(`Làm tiếp Bài ${b+1}: ${ke.ten}`,"go",()=>moBai(u,b+1))]:[]),nut("Nghỉ, xem heo xu",ke?"go phu":"go",()=>{go("Heo xu");scrollTo(0,0)}),nut("Làm lại bài này","go phu",()=>moBai(u,b)));scrollTo(0,0);chucMung(90)}
-function go(k){giaoDien(k=="Bài tập");clearTimeout(henPhat);if(tieng)tieng.pause();if(huyNoi){huyNoi();huyNoi=null}document.getElementById("m").innerHTML=P[k][1]();document.getElementById("menu").replaceChildren(...Object.keys(P).filter(n=>n!="Bài tập"||!THAT||S.baiTap||coNghe6()).map(n=>{const b=document.createElement("button");b.innerHTML=`<span>${P[n][0]}</span>${n}`;if(n==k)b.className="on";b.onclick=()=>{go(n);scrollTo(0,0)};return b}))}
+function go(k){giaoDien(k=="Bài tập");clearTimeout(henPhat);if(tieng)tieng.pause();if(huyNoi){huyNoi();huyNoi=null}document.getElementById("m").innerHTML=P[k][1]();document.getElementById("menu").replaceChildren(...Object.keys(P).filter(n=>n!="Bài tập"||!THAT||S.baiTap||coNghe6()||coDe1()).map(n=>{const b=document.createElement("button");b.innerHTML=`<span>${P[n][0]}</span>${n}`;if(n==k)b.className="on";b.onclick=()=>{go(n);scrollTo(0,0)};return b}))}
 if(THAT){document.getElementById("demo").remove();manDangNhap()}else{doc();capNhatXu();go(B.dang&&UNITS[B.dang.u]?"Bài tập":"Trang chủ")}
 </script></body></html>
