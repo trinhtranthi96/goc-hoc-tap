@@ -3,19 +3,19 @@
 const TV7=[["channel","/ˈtʃænl/","kênh truyền hình"],["viewer","/ˈvjuːə(r)/","người xem"],["talent show","/ˈtælənt ʃəʊ/","chương trình tìm kiếm tài năng"],["game show","/ˈɡeɪm ʃəʊ/","trò chơi truyền hình"],["comedy","/ˈkɒmədi/","hài kịch"],["animated film","/ˈænɪmeɪtɪd fɪlm/","phim hoạt hình chiếu rạp"],["educational programme","/ˌedʒuˈkeɪʃənl ˈprəʊɡræm/","chương trình giáo dục"],["character","/ˈkærəktə(r)/","nhân vật"],["cartoon","/kɑːˈtuːn/","phim hoạt hình trên TV"],["programme","/ˈprəʊɡræm/","chương trình"],["interesting","/ˈɪntrəstɪŋ/","thú vị"],["wonderful","/ˈwʌndəfl/","tuyệt vời"],["clever","/ˈklevə(r)/","thông minh"],["educational","/ˌedʒuˈkeɪʃənl/","mang tính giáo dục"]];
 // Theo thứ tự của TV7: [loại từ, câu ví dụ, nghĩa của câu]
 const TV7_VD=[["n","I watch cartoons on this channel every evening.","Tối nào em cũng xem hoạt hình trên kênh này."],["n","I am a young viewer of VTV7.","Em là một khán giả nhỏ tuổi của VTV7."],["n","My sister wants to sing in a talent show.","Chị em muốn hát trong một chương trình tìm kiếm tài năng."],["n","My family watches a game show after dinner.","Cả nhà em xem trò chơi truyền hình sau bữa tối."],["n","My dad laughs a lot when he watches a comedy.","Bố em cười rất nhiều khi xem hài kịch."],["n","We watched an animated film at the weekend.","Cuối tuần chúng em đã xem một bộ phim hoạt hình."],["n","This educational programme helps me learn English.","Chương trình giáo dục này giúp em học tiếng Anh."],["n","Doraemon is my favourite character.","Doraemon là nhân vật em thích nhất."],["n","I often watch a cartoon after school.","Em thường xem phim hoạt hình sau giờ học."],["n","What time is your favourite programme on?","Chương trình bạn thích chiếu lúc mấy giờ?"],["adj","The story about animals is very interesting.","Câu chuyện về các con vật rất thú vị."],["adj","We had a wonderful Tet holiday.","Chúng em đã có một kì nghỉ Tết tuyệt vời."],["adj","My little brother is a clever boy.","Em trai mình là một cậu bé thông minh."],["adj","This video is fun and educational.","Video này vui và mang tính giáo dục."]];
-// Từ bổ sung theo sách Bộ đề kiểm tra Tiếng Anh 6 tập 2: chỉ có trong "Học từ", chưa vào 4 bài tập. Chưa có tranh nên dùng hình biểu tượng.
-// [từ, phiên âm, nghĩa, loại từ, câu ví dụ, nghĩa của câu, hình]
-[["clip","/klɪp/","đoạn phim ngắn","n","I watch a short clip about animals.","Em xem một đoạn phim ngắn về động vật.","🎬"],
-["compete","/kəmˈpiːt/","thi đấu, cạnh tranh","v","Ten students compete in the singing contest.","Mười bạn học sinh thi tài trong cuộc thi hát.","🏆"],
-["cute","/kjuːt/","dễ thương","adj","The puppy in the film is very cute.","Chú cún trong phim rất dễ thương.","🐶"],
-["educate","/ˈedʒukeɪt/","giáo dục","v","Good TV programmes can educate children.","Chương trình TV hay có thể giáo dục trẻ em.","👩‍🏫"],
-["entertain","/ˌentəˈteɪn/","giải trí, làm cho vui","v","The clown can entertain everyone.","Chú hề có thể làm mọi người vui.","🤹"],
-["event","/ɪˈvent/","sự kiện","n","Sports Day is a big event at my school.","Ngày hội thể thao là một sự kiện lớn ở trường em.","🎉"],
-["funny","/ˈfʌni/","hài hước, vui nhộn","adj","Tom and Jerry is a very funny cartoon.","Tom và Jerry là phim hoạt hình rất vui nhộn.","😂"],
-["TV guide","/ˌtiːˈviː ɡaɪd/","lịch phát sóng truyền hình","n","Mum reads the TV guide to find a good film.","Mẹ xem lịch phát sóng để tìm phim hay.","🗓️"],
-["live","/laɪv/","truyền hình trực tiếp","adj","It is a live football match on TV.","Đó là một trận bóng đá truyền hình trực tiếp.","🔴"],
-["wildlife","/ˈwaɪldlaɪf/","động vật hoang dã","n","I like programmes about wildlife.","Em thích các chương trình về động vật hoang dã.","🦁"]]
-.forEach(([w,a,n,loai,cau,nghia,hinh])=>{TV7.push([w,a,n,hinh]);TV7_VD.push([loai,cau,nghia])});
+// Từ bổ sung theo sách Bộ đề kiểm tra Tiếng Anh 6 tập 2: chỉ có trong "Học từ", chưa vào 4 bài tập. Tranh tv7/15.jpg … 24.jpg.
+// [từ, phiên âm, nghĩa, loại từ, câu ví dụ, nghĩa của câu]
+[["clip","/klɪp/","đoạn phim ngắn","n","I watch a short clip about animals.","Em xem một đoạn phim ngắn về động vật."],
+["compete","/kəmˈpiːt/","thi đấu, cạnh tranh","v","Ten students compete in the singing contest.","Mười bạn học sinh thi tài trong cuộc thi hát."],
+["cute","/kjuːt/","dễ thương","adj","The puppy in the film is very cute.","Chú cún trong phim rất dễ thương."],
+["educate","/ˈedʒukeɪt/","giáo dục","v","Good TV programmes can educate children.","Chương trình TV hay có thể giáo dục trẻ em."],
+["entertain","/ˌentəˈteɪn/","giải trí, làm cho vui","v","The clown can entertain everyone.","Chú hề có thể làm mọi người vui."],
+["event","/ɪˈvent/","sự kiện","n","Sports Day is a big event at my school.","Ngày hội thể thao là một sự kiện lớn ở trường em."],
+["funny","/ˈfʌni/","hài hước, vui nhộn","adj","Tom and Jerry is a very funny cartoon.","Tom và Jerry là phim hoạt hình rất vui nhộn."],
+["TV guide","/ˌtiːˈviː ɡaɪd/","lịch phát sóng truyền hình","n","Mum reads the TV guide to find a good film.","Mẹ xem lịch phát sóng để tìm phim hay."],
+["live","/laɪv/","truyền hình trực tiếp","adj","It is a live football match on TV.","Đó là một trận bóng đá truyền hình trực tiếp."],
+["wildlife","/ˈwaɪldlaɪf/","động vật hoang dã","n","I like programmes about wildlife.","Em thích các chương trình về động vật hoang dã."]]
+.forEach(([w,a,n,loai,cau,nghia])=>{TV7.push([w,a,n]);TV7_VD.push([loai,cau,nghia])});
 // Bài 4: [câu, đáp án, gợi ý]
 const TV7_CAU=[["My favourite ___ is VTV7.","channel","kênh"],["Millions of ___ watch this show every week.","viewers","người xem, số nhiều"],["Jerry is a ___ mouse. He can always run away from Tom.","clever","thông minh"],["This programme is ___. We learn a lot from it.","educational","mang tính giáo dục"],["I like the Fox Teacher. He is my favourite ___.","character","nhân vật"],["The film is very ___. I want to watch it again.","interesting","thú vị"]];
 const TV7_BAI=[["Nhìn hình, chọn từ",10],["Nghe, chọn hình",10],["Nhìn hình, viết từ",14],["Điền từ vào câu",6]];
@@ -26,8 +26,8 @@ const docTv7=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();cons
 const theMoi=(lop,h="")=>{const e=document.createElement("div");e.className=lop;e.innerHTML=h;return e};
 const loaTv7=t=>{const b=nut(LOA,"loa vua",()=>docTv7(t));b.setAttribute("aria-label","Nghe từ");return b};
 function hocTv7(){giaoDien(1);const ds=[theMoi("card","<h2>Học từ</h2><p class=\"mut\">Bấm vào cái loa để nghe.</p>")];
-  TV7.forEach(([w,a,n,hinh],i)=>{const [loai,cau,nghia]=TV7_VD[i];
-    const k=theMoi("card tvc",(hinh?`<div aria-hidden="true" style="text-align:center;font-size:96px;line-height:1.3;cursor:pointer">${hinh}</div>`:`<img class="hinh" src="tv7/${i+1}.jpg" alt="">`)+`<div style="text-align:center;margin-bottom:12px"><b class="tu-moi">${w} (${loai})</b><br>${a}<br><span class="mut">${n}</span></div>`);
+  TV7.forEach(([w,a,n],i)=>{const [loai,cau,nghia]=TV7_VD[i];
+    const k=theMoi("card tvc",`<img class="hinh" src="tv7/${i+1}.jpg" alt=""><div style="text-align:center;margin-bottom:12px"><b class="tu-moi">${w} (${loai})</b><br>${a}<br><span class="mut">${n}</span></div>`);
     k.firstChild.onclick=()=>docTv7(w);k.append(loaTv7(w));
     const vd=theMoi("vidu",`<div style="flex:1"><b>${cau}</b><br><span class="mut">${nghia}</span></div>`);
     const l=nut(LOA,"loa nho",()=>docTv7(cau));l.setAttribute("aria-label","Nghe câu ví dụ");vd.append(l);k.append(vd);ds.push(k)});
