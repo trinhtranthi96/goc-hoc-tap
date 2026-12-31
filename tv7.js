@@ -32,7 +32,7 @@ function moTv7(bai){
       c.append(theMoi("bao"+(dung?" vui":""),giai),nut("Tiếp tục","go",cau));c.lastChild.scrollIntoView({block:"nearest"})};
     const chon=(lop,ds4,dung,giai)=>{const l=theMoi("chon "+lop);if(lop=="tranh")l.style.gridTemplateColumns="1fr 1fr";
       ds4.forEach(([h,v])=>l.append(nut(h,"",e=>{[...l.children].forEach((b,j)=>{b.disabled=true;if(ds4[j][1]===dung)b.classList.add("dung")});
-        if(v!==dung)e.currentTarget.classList.add("sai");cham(v===dung,giai)})));c.append(l)};
+        if(v!==dung)e.currentTarget.classList.add("sai");else docTv7(TV7[dung][0]);cham(v===dung,(v===dung?"Đúng rồi! ":"Đáp án: ")+giai)})));c.append(l)};
     const viet=(dapAn,giai,docLen)=>{const h=theMoi("nhap",'<input autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Câu trả lời">'),o=h.firstChild;
       const b=nut("Kiểm tra","go",()=>{const t=o.value.trim().toLowerCase().replace(/\s+/g," ");if(!t)return o.focus();o.disabled=true;b.remove();docTv7(docLen);cham(t===dapAn,(t===dapAn?"Đúng rồi! ":"Đáp án: ")+giai)});
       o.onkeydown=e=>{if(e.key=="Enter")b.click()};c.append(h,b)};
