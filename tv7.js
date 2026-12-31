@@ -14,9 +14,9 @@ const theMoi=(lop,h="")=>{const e=document.createElement("div");e.className=lop;
 const loaTv7=t=>{const b=nut(LOA,"loa vua",()=>docTv7(t));b.setAttribute("aria-label","Nghe từ");return b};
 function hocTv7(){giaoDien(1);const ds=[theMoi("card","<h2>Học từ</h2><p class=\"mut\">Bấm vào cái loa để nghe.</p>")];
   TV7.forEach(([w,a,n],i)=>{const [loai,cau,nghia]=TV7_VD[i];
-    const k=theMoi("card",`<img class="hinh" src="tv7/${i+1}.jpg" alt=""><div style="text-align:center;margin-bottom:12px"><b>${w} (${loai})</b><br>${a}<br><span class="mut">${n}</span></div>`);
+    const k=theMoi("card tvc",`<img class="hinh" src="tv7/${i+1}.jpg" alt=""><div style="text-align:center;margin-bottom:12px"><b class="tu-moi">${w} (${loai})</b><br>${a}<br><span class="mut">${n}</span></div>`);
     k.firstChild.onclick=()=>docTv7(w);k.append(loaTv7(w));
-    const vd=theMoi("",`<div style="flex:1"><b>${cau}</b><br><span class="mut">${nghia}</span></div>`);vd.style.cssText="display:flex;align-items:center;gap:10px;border-top:2px solid var(--line);padding-top:12px";
+    const vd=theMoi("vidu",`<div style="flex:1"><b>${cau}</b><br><span class="mut">${nghia}</span></div>`);
     const l=nut(LOA,"loa nho",()=>docTv7(cau));l.setAttribute("aria-label","Nghe câu ví dụ");vd.append(l);k.append(vd);ds.push(k)});
   M().replaceChildren(...ds,nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
 function moTv7(bai){
