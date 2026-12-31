@@ -16,6 +16,10 @@ const TV7_VD=[["n","I watch cartoons on this channel every evening.","Tối nào
 ["live","/laɪv/","truyền hình trực tiếp","adj","It is a live football match on TV.","Đó là một trận bóng đá truyền hình trực tiếp."],
 ["wildlife","/ˈwaɪldlaɪf/","động vật hoang dã","n","I like programmes about wildlife.","Em thích các chương trình về động vật hoang dã."]]
 .forEach(([w,a,n,loai,cau,nghia])=>{TV7.push([w,a,n]);TV7_VD.push([loai,cau,nghia])});
+// Định nghĩa tiếng Anh đơn giản, theo đúng thứ tự của TV7
+const TV7_DN=["A TV station, like VTV1 or VTV7.","A person who watches TV.","A show where people sing, dance or do special things to win.","A show where people play games to win prizes.","A funny film or show that makes people laugh.","A long film with drawings that move, often shown at the cinema.","A TV show that helps you learn new things.","A person or an animal in a film or a story.","A film with drawings that move, often for children.","A show on TV or radio.",
+"Something that you want to watch or know more about.","Very, very good.","Quick to learn and understand things.","Helping you learn something.",
+"A short video.","To try to win against other people.","Pretty and lovely.","To teach someone.","To make people happy and have fun.","Something special or important that happens.","Making you laugh.","A list that shows what is on TV and when.","Shown on TV at the same time it happens.","Animals that live in nature, not in people's homes."];
 // Bài 4: [câu, đáp án, gợi ý]
 const TV7_CAU=[["My favourite ___ is VTV7.","channel","kênh"],["Millions of ___ watch this show every week.","viewers","người xem, số nhiều"],["Jerry is a ___ mouse. He can always run away from Tom.","clever","thông minh"],["This programme is ___. We learn a lot from it.","educational","mang tính giáo dục"],["I like the Fox Teacher. He is my favourite ___.","character","nhân vật"],["The film is very ___. I want to watch it again.","interesting","thú vị"]];
 const TV7_CAU_MOI=[["This video ___ is only one minute long.","clip","đoạn phim ngắn"],["Ten students ___ for the gold cup.","compete","thi đấu"],["Look at that puppy! It is so ___.","cute","dễ thương"],["Good TV programmes can ___ children.","educate","giáo dục"],["Clowns ___ children with their funny tricks.","entertain","làm cho vui"],["Sports Day is a big ___ at my school.","event","sự kiện"],["Tom and Jerry is very ___. It makes me laugh.","funny","hài hước"],["Read the ___ to see what time the film is on.","TV guide","lịch phát sóng, 2 từ"],["The match is ___ on TV. It is happening now.","live","trực tiếp"],["Lions and elephants are ___.","wildlife","động vật hoang dã"]];
@@ -29,7 +33,7 @@ const theMoi=(lop,h="")=>{const e=document.createElement("div");e.className=lop;
 const loaTv7=t=>{const b=nut(LOA,"loa vua",()=>docTv7(t));b.setAttribute("aria-label","Nghe từ");return b};
 function hocTv7(){giaoDien(1);const ds=[theMoi("card","<h2>Học từ</h2><p class=\"mut\">Bấm vào cái loa để nghe.</p>")];
   TV7.forEach(([w,a,n],i)=>{const [loai,cau,nghia]=TV7_VD[i];
-    const k=theMoi("card tvc",`<img class="hinh" src="tv7/${i+1}.jpg" alt=""><div style="text-align:center;margin-bottom:12px"><b class="tu-moi">${w} (${loai})</b><br>${a}<br><span class="mut">${n}</span></div>`);
+    const k=theMoi("card tvc",`<img class="hinh" src="tv7/${i+1}.jpg" alt=""><div style="text-align:center;margin-bottom:12px"><b class="tu-moi">${w} (${loai})</b><br>${a}<br><span class="mut">${n}</span><div class="dn" lang="en">${TV7_DN[i]}</div></div>`);
     k.firstChild.onclick=()=>docTv7(w);k.append(loaTv7(w));
     const vd=theMoi("vidu",`<div style="flex:1"><b>${cau}</b><br><span class="mut">${nghia}</span></div>`);
     const l=nut(LOA,"loa nho",()=>docTv7(cau));l.setAttribute("aria-label","Nghe câu ví dụ");vd.append(l);k.append(vd);ds.push(k)});
