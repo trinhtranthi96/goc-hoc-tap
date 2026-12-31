@@ -3,7 +3,7 @@
 const TV7=[["channel","/ˈtʃænl/","kênh truyền hình"],["viewer","/ˈvjuːə(r)/","người xem"],["talent show","/ˈtælənt ʃəʊ/","chương trình tìm kiếm tài năng"],["game show","/ˈɡeɪm ʃəʊ/","trò chơi truyền hình"],["comedy","/ˈkɒmədi/","hài kịch"],["animated film","/ˈænɪmeɪtɪd fɪlm/","phim hoạt hình chiếu rạp"],["educational programme","/ˌedʒuˈkeɪʃənl ˈprəʊɡræm/","chương trình giáo dục"],["character","/ˈkærəktə(r)/","nhân vật"],["cartoon","/kɑːˈtuːn/","phim hoạt hình trên TV"],["programme","/ˈprəʊɡræm/","chương trình"],["interesting","/ˈɪntrəstɪŋ/","thú vị"],["wonderful","/ˈwʌndəfl/","tuyệt vời"],["clever","/ˈklevə(r)/","thông minh"],["educational","/ˌedʒuˈkeɪʃənl/","mang tính giáo dục"]];
 // Theo thứ tự của TV7: [loại từ, câu ví dụ, nghĩa của câu]
 const TV7_VD=[["n","I watch cartoons on this channel every evening.","Tối nào em cũng xem hoạt hình trên kênh này."],["n","I am a young viewer of VTV7.","Em là một khán giả nhỏ tuổi của VTV7."],["n","My sister wants to sing in a talent show.","Chị em muốn hát trong một chương trình tìm kiếm tài năng."],["n","My family watches a game show after dinner.","Cả nhà em xem trò chơi truyền hình sau bữa tối."],["n","My dad laughs a lot when he watches a comedy.","Bố em cười rất nhiều khi xem hài kịch."],["n","We watched an animated film at the weekend.","Cuối tuần chúng em đã xem một bộ phim hoạt hình."],["n","This educational programme helps me learn English.","Chương trình giáo dục này giúp em học tiếng Anh."],["n","Doraemon is my favourite character.","Doraemon là nhân vật em thích nhất."],["n","I often watch a cartoon after school.","Em thường xem phim hoạt hình sau giờ học."],["n","What time is your favourite programme on?","Chương trình bạn thích chiếu lúc mấy giờ?"],["adj","The story about animals is very interesting.","Câu chuyện về các con vật rất thú vị."],["adj","We had a wonderful Tet holiday.","Chúng em đã có một kì nghỉ Tết tuyệt vời."],["adj","My little brother is a clever boy.","Em trai mình là một cậu bé thông minh."],["adj","This video is fun and educational.","Video này vui và mang tính giáo dục."]];
-// Từ bổ sung theo sách Bộ đề kiểm tra Tiếng Anh 6 tập 2: chỉ có trong "Học từ", chưa vào 4 bài tập. Tranh tv7/15.jpg … 24.jpg.
+// Từ bổ sung theo sách Bộ đề kiểm tra Tiếng Anh 6 tập 2 (vị trí 14–23). Tranh tv7/15.jpg … 24.jpg.
 // [từ, phiên âm, nghĩa, loại từ, câu ví dụ, nghĩa của câu]
 [["clip","/klɪp/","đoạn phim ngắn","n","I watch a short clip about animals.","Em xem một đoạn phim ngắn về động vật."],
 ["compete","/kəmˈpiːt/","thi đấu, cạnh tranh","v","Ten students compete in the singing contest.","Mười bạn học sinh thi tài trong cuộc thi hát."],
@@ -18,9 +18,11 @@ const TV7_VD=[["n","I watch cartoons on this channel every evening.","Tối nào
 .forEach(([w,a,n,loai,cau,nghia])=>{TV7.push([w,a,n]);TV7_VD.push([loai,cau,nghia])});
 // Bài 4: [câu, đáp án, gợi ý]
 const TV7_CAU=[["My favourite ___ is VTV7.","channel","kênh"],["Millions of ___ watch this show every week.","viewers","người xem, số nhiều"],["Jerry is a ___ mouse. He can always run away from Tom.","clever","thông minh"],["This programme is ___. We learn a lot from it.","educational","mang tính giáo dục"],["I like the Fox Teacher. He is my favourite ___.","character","nhân vật"],["The film is very ___. I want to watch it again.","interesting","thú vị"]];
-const TV7_BAI=[["Nhìn hình, chọn từ",10],["Nghe, chọn hình",10],["Nhìn hình, viết từ",14],["Điền từ vào câu",6]];
+const TV7_CAU_MOI=[["This video ___ is only one minute long.","clip","đoạn phim ngắn"],["Ten students ___ for the gold cup.","compete","thi đấu"],["Look at that puppy! It is so ___.","cute","dễ thương"],["Good TV programmes can ___ children.","educate","giáo dục"],["Clowns ___ children with their funny tricks.","entertain","làm cho vui"],["Sports Day is a big ___ at my school.","event","sự kiện"],["Tom and Jerry is very ___. It makes me laugh.","funny","hài hước"],["Read the ___ to see what time the film is on.","TV guide","lịch phát sóng, 2 từ"],["The match is ___ on TV. It is happening now.","live","trực tiếp"],["Lions and elephants are ___.","wildlife","động vật hoang dã"]];
+const TV7_BAI=[["Nhìn hình, chọn từ",10],["Nghe, chọn hình",10],["Nhìn hình, viết từ",14],["Điền từ vào câu",12]];
 // Những cặp tranh dễ nhầm (đánh số từ 0) không đưa vào cùng một câu
-const TV7_NHAM=[[5,8],[9,6],[9,2],[9,3],[9,4],[9,5],[9,8],[2,3],[2,4],[4,5],[4,7]];
+const TV7_NHAM=[[5,8],[9,6],[9,2],[9,3],[9,4],[9,5],[9,8],[2,3],[2,4],[4,5],[4,7],
+  [15,2],[15,18],[15,19],[17,6],[18,20],[18,4],[18,7],[18,3],[20,4],[20,8],[20,5],[20,1],[21,9],[21,0],[21,1],[22,0],[22,9],[22,19],[22,1],[23,14],[23,9],[14,0],[14,16]];
 const theTv7=()=>!(coNghe6()||S.ma=="MS001")?"":card("📺 Từ vựng Unit 7 – Television",`<p class="mut" style="margin:0">Tiếng Anh 6. Làm xong mỗi bài được ${XU_BAI} xu.</p><button class="unit" onclick="hocTv7()"><i>📖</i><div><b>Học từ</b><span class="mut">${TV7.length} từ, bấm vào loa để nghe</span></div></button>`+TV7_BAI.map(([ten,n],i)=>{const d=B.cao["7-"+(i+1)];return `<button class="unit" onclick="moTv7(${i+1})"><i>${i+1}</i><div><b>${ten}</b><span class="mut">${d==null?n+" câu, chưa làm":`Đúng nhiều nhất ${d}/${n} câu`}</span></div>${d==null?"":`<span class="tag">🪙 ${XU_BAI}</span>`}</button>`}).join(""));
 const docTv7=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)};
 const theMoi=(lop,h="")=>{const e=document.createElement("div");e.className=lop;e.innerHTML=h;return e};
@@ -41,8 +43,10 @@ function phaoBong(){
     const x=Math.cos(g)*r,y=Math.sin(g)*r;
     e.animate([{transform:"translate(0,0) scale(1.3)",opacity:1},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${x*1.1}px,${y+60}px) scale(.2)`,opacity:0}],{duration:1200,delay:c*250,easing:"ease-out"}).onfinish=()=>e.remove()}})}
 function moTv7(bai){
-  const [ten,n]=TV7_BAI[bai-1], ds=bai==4?TV7_CAU:tron([...Array(bai==3?14:10).keys()]), kq=[];
-  const khac=i=>{const r=[];for(const j of tron([...Array(10).keys()])){if(j!==i&&r.length<3&&![i,...r].some(x=>TV7_NHAM.some(([a,b])=>(a==x&&b==j)||(a==j&&b==x))))r.push(j)}return r};
+  // Mỗi lượt một nửa từ cũ, một nửa từ mới, chọn ngẫu nhiên. Máy chủ nhận tối đa 14 câu một bài.
+  const moi=[...Array(10)].map((x,j)=>14+j), lay=(a,m)=>tron([...a]).slice(0,m), tu=(cu,m)=>tron([...lay([...Array(cu).keys()],m),...lay(moi,m)]);
+  const [ten]=TV7_BAI[bai-1], ds=bai==4?tron([...lay(TV7_CAU,6),...lay(TV7_CAU_MOI,6)]):bai==3?tu(14,7):tu(10,5), kq=[];
+  const khac=i=>{const r=[];for(const j of tron([...Array(10).keys(),...moi])){if(j!==i&&r.length<3&&![i,...r].some(x=>TV7_NHAM.some(([a,b])=>(a==x&&b==j)||(a==j&&b==x))))r.push(j)}return r};
   (function cau(){
     const k=kq.length;if(k==ds.length)return xongTv7(bai,kq);
     giaoDien(1,1);
@@ -55,7 +59,7 @@ function moTv7(bai){
       ds4.forEach(([h,v])=>l.append(nut(h,"",e=>{[...l.children].forEach((b,j)=>{b.disabled=true;if(ds4[j][1]===dung)b.classList.add("dung")});
         if(v!==dung)e.currentTarget.classList.add("sai");else docTv7(TV7[dung][0]);cham(v===dung,(v===dung?"Đúng rồi! ":"Đáp án: ")+giai)})));c.append(l)};
     const viet=(dapAn,giai,docLen)=>{const h=theMoi("nhap",'<input autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Câu trả lời">'),o=h.firstChild;
-      const b=nut("Kiểm tra","go",()=>{const t=o.value.trim().toLowerCase().replace(/\s+/g," ");if(!t)return o.focus();o.disabled=true;b.remove();docTv7(docLen);cham(t===dapAn,(t===dapAn?"Đúng rồi! ":"Đáp án: ")+giai)});
+      const b=nut("Kiểm tra","go",()=>{const t=o.value.trim().toLowerCase().replace(/\s+/g," ");if(!t)return o.focus();o.disabled=true;b.remove();docTv7(docLen);cham(t===dapAn.toLowerCase(),(t===dapAn.toLowerCase()?"Đúng rồi! ":"Đáp án: ")+giai)});
       o.onkeydown=e=>{if(e.key=="Enter")b.click()};c.append(h,b)};
     const anh=i=>theMoi("",`<img class="hinh" src="tv7/${i+1}.jpg" alt="Tranh câu hỏi">`), i=ds[k];
     if(bai==1){c.append(anh(i));chon("dien",tron([i,...khac(i)]).map(j=>[TV7[j][0],j]),i,`<b>${TV7[i][0]}</b>: ${TV7[i][2]}`)}
