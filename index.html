@@ -164,8 +164,9 @@ function phat(u,ten,cham=0){clearTimeout(henPhat);if(tieng)tieng.pause();const t
 // Đề thi thử lớp 1 là trang riêng lop1.html, không cần đăng nhập. Ở đây chỉ hiện đường dẫn cho học sinh lớp 1 và tài khoản mẫu.
 const coDe1=()=>!THAT||S.ma=="MS001"||/(^|\D)1(\D|$)/.test(S.lop||"");
 const theDe1=()=>!coDe1()?"":card("📝 Đề thi thử học kì 1",`<p class="mut" style="margin:0">Tiếng Anh 1. Đọc và Viết, mỗi đề 10 điểm. Phần này chưa tính xu.</p>`+[1,2,3,4,5].map(n=>`<a class="unit" style="text-decoration:none" href="lop1.html#de-${n}"><i>${n}</i><div><b>Đề ${n}</b><span class="mut">6 bài, 26 câu</span></div></a>`).join(""));
-function dsBai(){if(THAT&&!S.baiTap)return theDe1()+theNghe6();   // lớp chưa có bài theo unit (lớp 6) chỉ thấy đề nghe
-  return theDe1()+theNghe6()+card("✏️ Bài tập Tiếng Anh 2 – Học kỳ 2",`<p class="mut" style="margin:0">Mỗi unit có nhiều bài ngắn. Làm xong mỗi bài được ${XU_BAI} xu.</p>`+Object.keys(TEN_UNIT).map(u=>{
+const theTv7=()=>!coNghe6()?"":card("📺 Từ vựng Unit 7 – Television",`<p class="mut" style="margin:0">Tiếng Anh 6. Nhìn hình, nghe và viết từ. Phần này chưa tính xu.</p><a class="unit" style="text-decoration:none" href="tuvung7.html"><i>7</i><div><b>Bài tập từ vựng</b><span class="mut">14 từ, 4 bài</span></div></a>`);
+function dsBai(){if(THAT&&!S.baiTap)return theTv7()+theDe1()+theNghe6();   // lớp chưa có bài theo unit (lớp 6) chỉ thấy đề nghe
+  return theTv7()+theDe1()+theNghe6()+card("✏️ Bài tập Tiếng Anh 2 – Học kỳ 2",`<p class="mut" style="margin:0">Mỗi unit có nhiều bài ngắn. Làm xong mỗi bài được ${XU_BAI} xu.</p>`+Object.keys(TEN_UNIT).map(u=>{
   const co=UNITS[u],d=co?daXong(u):0,n=co?co.bai.length:0;
   return `<button class="unit" ${co?`onclick="moUnit(${u})"`:"disabled"}><i>${u}</i><div><b>${TEN_UNIT[u]}</b><span class="mut">${!co?"Sắp có":d?`Đã xong ${d}/${n} bài`:n+" bài ngắn, chưa làm"}</span></div>${d?`<span class="tag">🪙 ${d*XU_BAI}/${n*XU_BAI}</span>`:""}</button>`}).join(""))
   +(!THAT&&(B.xu.length||B.dang||Object.keys(B.cao).length)?`<button class="go phu" onclick="xoaThu()">Xóa kết quả làm thử</button>`:"")}
