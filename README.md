@@ -4,7 +4,7 @@ Trang bài tập Tiếng Anh cho học sinh.
 
 - `units.js`: câu hỏi của từng unit; tranh và tiếng nằm trong `unitN/`.
 - `lop1.html`, `de1.js`, `de1.css`, `de1/`: 5 đề thi thử học kì 1 Tiếng Anh 1, trang riêng không cần đăng nhập.
-- `tv7.js`, `tv7/`: 4 bài từ vựng Unit 7 Tiếng Anh 6, làm trong trang đăng nhập, mỗi bài 1 xu. `tuvung7.html` chuyển về trang đăng nhập.
+- `tv7.js`, `tv7/`: 5 bài từ vựng Unit 7 Tiếng Anh 6, làm trong trang đăng nhập, mỗi bài 1 xu. `tuvung7.html` chuyển về trang đăng nhập.
 - `cau-hinh.js`: địa chỉ máy chủ ghi xu. Để trống thì trang chạy bản mẫu với dữ liệu giả.
 
 Không đưa tên, mã, PIN hay điểm của học sinh vào kho này.

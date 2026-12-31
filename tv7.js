@@ -1,4 +1,4 @@
-// Từ vựng Unit 7 Television – Tiếng Anh 6. 4 bài, làm xong bài nào được xu bài đó (máy chủ Google cộng, làm lại không cộng thêm). Tranh ở tv7/.
+// Từ vựng Unit 7 Television – Tiếng Anh 6. 5 bài, làm xong bài nào được xu bài đó (máy chủ Google cộng, làm lại không cộng thêm). Tranh ở tv7/.
 // [từ, phiên âm, nghĩa]; tranh số i nằm ở tv7/i.jpg
 const TV7=[["channel","/ˈtʃænl/","kênh truyền hình"],["viewer","/ˈvjuːə(r)/","người xem"],["talent show","/ˈtælənt ʃəʊ/","chương trình tìm kiếm tài năng"],["game show","/ˈɡeɪm ʃəʊ/","trò chơi truyền hình"],["comedy","/ˈkɒmədi/","hài kịch"],["animated film","/ˈænɪmeɪtɪd fɪlm/","phim hoạt hình chiếu rạp"],["educational programme","/ˌedʒuˈkeɪʃənl ˈprəʊɡræm/","chương trình giáo dục"],["character","/ˈkærəktə(r)/","nhân vật"],["cartoon","/kɑːˈtuːn/","phim hoạt hình trên TV"],["programme","/ˈprəʊɡræm/","chương trình"],["interesting","/ˈɪntrəstɪŋ/","thú vị"],["wonderful","/ˈwʌndəfl/","tuyệt vời"],["clever","/ˈklevə(r)/","thông minh"],["educational","/ˌedʒuˈkeɪʃənl/","mang tính giáo dục"]];
 // Theo thứ tự của TV7: [loại từ, câu ví dụ, nghĩa của câu]
@@ -21,10 +21,10 @@ const TV7_DN=["a TV station that shows programmes, such as VTV1 or VTV7", "someo
 // Bài 4: [câu, đáp án, gợi ý]
 const TV7_CAU=[["My favourite ___ is VTV7.","channel","kênh"],["Millions of ___ watch this show every week.","viewers","người xem, số nhiều"],["Jerry is a ___ mouse. He can always run away from Tom.","clever","thông minh"],["This programme is ___. We learn a lot from it.","educational","mang tính giáo dục"],["I like the Fox Teacher. He is my favourite ___.","character","nhân vật"],["The film is very ___. I want to watch it again.","interesting","thú vị"]];
 const TV7_CAU_MOI=[["This video ___ is only one minute long.","clip","đoạn phim ngắn"],["Ten students ___ for the gold cup.","compete","thi đấu"],["Look at that puppy! It is so ___.","cute","dễ thương"],["Good TV programmes can ___ children.","educate","giáo dục"],["Clowns ___ children with their funny tricks.","entertain","làm cho vui"],["Sports Day is a big ___ at my school.","event","sự kiện"],["Tom and Jerry is very ___. It makes me laugh.","funny","hài hước"],["Read the ___ to see what time the film is on.","TV guide","lịch phát sóng, 2 từ"],["The match is ___ on TV. It is happening now.","live","trực tiếp"],["Lions and elephants are ___.","wildlife","động vật hoang dã"]];
-const TV7_BAI=[["Nhìn hình, chọn từ",10],["Nghe, chọn hình",10],["Nhìn hình, viết từ",14],["Điền từ vào câu",12]];
+const TV7_BAI=[["Nhìn hình, chọn từ",10],["Nghe, chọn hình",10],["Nhìn hình, viết từ",14],["Điền từ vào câu",12],["Nâng cao: đọc định nghĩa, chọn từ",12]];
 // Những cặp tranh dễ nhầm (đánh số từ 0) không đưa vào cùng một câu
 const TV7_NHAM=[[5,8],[9,6],[9,2],[9,3],[9,4],[9,5],[9,8],[2,3],[2,4],[4,5],[4,7],
-  [15,2],[15,18],[15,19],[17,6],[18,20],[18,4],[18,7],[18,3],[20,4],[20,8],[20,5],[20,1],[21,9],[21,0],[21,1],[22,0],[22,9],[22,19],[22,1],[23,14],[23,9],[14,0],[14,16]];
+  [15,2],[15,18],[15,19],[17,6],[18,20],[18,4],[18,7],[18,3],[20,4],[20,8],[20,5],[20,1],[21,9],[21,0],[21,1],[10,11],[10,20],[9,4],[22,0],[22,9],[22,19],[22,1],[23,14],[23,9],[14,0],[14,16]];
 const theTv7=()=>!(coNghe6()||S.ma=="MS001")?"":card("📺 Từ vựng Unit 7 – Television",`<p class="mut" style="margin:0">Tiếng Anh 6. Làm xong mỗi bài được ${XU_BAI} xu.</p><button class="unit" onclick="hocTv7()"><i>📖</i><div><b>Học từ</b><span class="mut">${TV7.length} từ, bấm vào loa để nghe</span></div></button>`+TV7_BAI.map(([ten,n],i)=>{const d=B.cao["7-"+(i+1)];return `<button class="unit" onclick="moTv7(${i+1})"><i>${i+1}</i><div><b>${ten}</b><span class="mut">${d==null?n+" câu, chưa làm":`Đúng nhiều nhất ${d}/${n} câu`}</span></div>${d==null?"":`<span class="tag">🪙 ${XU_BAI}</span>`}</button>`}).join(""));
 const docTv7=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)};
 const theMoi=(lop,h="")=>{const e=document.createElement("div");e.className=lop;e.innerHTML=h;return e};
@@ -47,8 +47,10 @@ function phaoBong(){
 function moTv7(bai){
   // Mỗi lượt một nửa từ cũ, một nửa từ mới, chọn ngẫu nhiên. Máy chủ nhận tối đa 14 câu một bài.
   const moi=[...Array(10)].map((x,j)=>14+j), lay=(a,m)=>tron([...a]).slice(0,m), tu=(cu,m)=>tron([...lay([...Array(cu).keys()],m),...lay(moi,m)]);
-  const [ten]=TV7_BAI[bai-1], ds=bai==4?tron([...lay(TV7_CAU,6),...lay(TV7_CAU_MOI,6)]):bai==3?tu(14,7):tu(10,5), kq=[];
+  const [ten]=TV7_BAI[bai-1], ds=bai==4?tron([...lay(TV7_CAU,6),...lay(TV7_CAU_MOI,6)]):bai==3?tu(14,7):bai==5?tu(14,6):tu(10,5), kq=[];
   const khac=i=>{const r=[];for(const j of tron([...Array(10).keys(),...moi])){if(j!==i&&r.length<3&&![i,...r].some(x=>TV7_NHAM.some(([a,b])=>(a==x&&b==j)||(a==j&&b==x))))r.push(j)}return r};
+  // Bài 5: từ nhiễu cùng loại từ trước, để học sinh phải đọc kĩ định nghĩa.
+  const nhieu=i=>{const r=[],cung=j=>TV7_VD[j][0]==TV7_VD[i][0];for(const j of tron([...TV7.keys()]).sort((a,b)=>cung(b)-cung(a))){if(j!==i&&r.length<3&&!TV7_NHAM.some(([a,b])=>(a==i&&b==j)||(a==j&&b==i)))r.push(j)}return r};
   (function cau(){
     const k=kq.length;if(k==ds.length)return xongTv7(bai,kq);
     giaoDien(1,1);
@@ -67,6 +69,7 @@ function moTv7(bai){
     if(bai==1){c.append(anh(i));chon("dien",tron([i,...khac(i)]).map(j=>[TV7[j][0],j]),i,`<b>${TV7[i][0]}</b>: ${TV7[i][2]}`)}
     else if(bai==2){c.append(loaTv7(TV7[i][0]));docTv7(TV7[i][0]);chon("tranh",tron([i,...khac(i)]).map(j=>[`<img src="tv7/${j+1}.jpg" alt="">`,j]),i,`<b>${TV7[i][0]}</b>: ${TV7[i][2]}`)}
     else if(bai==3){const [w,,nghia]=TV7[i];c.append(anh(i),theMoi("hoi",nghia),theMoi("mau cau",w.split(" ").map(t=>t[0]+" _".repeat(t.length-1)).join(" &nbsp; ")));viet(w,`<b>${w}</b>`,w)}
+    else if(bai==5){const h=theMoi("hoi",TV7_DN[i]);h.lang="en";c.append(h);chon("dien",tron([i,...nhieu(i)]).map(j=>[TV7[j][0],j]),i,`<b>${TV7[i][0]}</b>: ${TV7[i][2]}`)}
     else{const [van,w,goiY]=i;c.append(theMoi("hoi",van),theMoi("goi","Gợi ý: "+goiY));viet(w,`<b>${w}</b>`,van.replace("___",w))}
     scrollTo(0,0)})()}
 async function xongTv7(bai,kq){
@@ -81,4 +84,4 @@ async function xongTv7(bai,kq){
   ketQuaTv7(bai,d,n,congDiem(7,bai,d))}
 function ketQuaTv7(bai,d,n,them){
   M().innerHTML=card("",`<div style="text-align:center"><b>Em đã xong bài "${TV7_BAI[bai-1][0]}", đúng ${d}/${n} câu!</b><div><span class="num">+${them}</span> xu</div><p class="mut">${them?`Heo của em có ${tong} xu.`:"Em đã nhận xu của bài này rồi. Em làm bài khác để nhận thêm nhé."}</p></div>`);
-  M().append(...(bai<4?[nut("Làm tiếp: "+TV7_BAI[bai][0],"go",()=>moTv7(bai+1))]:[]),nut("Về danh sách bài","go phu",()=>go("Bài tập")),nut("Làm lại bài này","go phu",()=>moTv7(bai)));scrollTo(0,0);chucMung(90)}
+  M().append(...(bai<TV7_BAI.length?[nut("Làm tiếp: "+TV7_BAI[bai][0],"go",()=>moTv7(bai+1))]:[]),nut("Về danh sách bài","go phu",()=>go("Bài tập")),nut("Làm lại bài này","go phu",()=>moTv7(bai)));scrollTo(0,0);chucMung(90)}
