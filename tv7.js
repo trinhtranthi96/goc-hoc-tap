@@ -1,4 +1,4 @@
-// Từ vựng Unit 7 Television – Tiếng Anh 6. 7 bài, làm xong bài nào được xu bài đó (máy chủ Google cộng, làm lại không cộng thêm). Tranh ở tv7/.
+// Từ vựng Unit 7 Television – Tiếng Anh 6. 9 bài, làm xong bài nào được xu bài đó (máy chủ Google cộng, làm lại không cộng thêm). Tranh ở tv7/.
 // [từ, phiên âm, nghĩa]; tranh số i nằm ở tv7/i.jpg
 const TV7=[["channel","/ˈtʃænl/","kênh truyền hình"],["viewer","/ˈvjuːə(r)/","người xem"],["talent show","/ˈtælənt ʃəʊ/","chương trình tìm kiếm tài năng"],["game show","/ˈɡeɪm ʃəʊ/","trò chơi truyền hình"],["comedy","/ˈkɒmədi/","hài kịch"],["animated film","/ˈænɪmeɪtɪd fɪlm/","phim hoạt hình chiếu rạp"],["educational programme","/ˌedʒuˈkeɪʃənl ˈprəʊɡræm/","chương trình giáo dục"],["character","/ˈkærəktə(r)/","nhân vật"],["cartoon","/kɑːˈtuːn/","phim hoạt hình trên TV"],["programme","/ˈprəʊɡræm/","chương trình"],["interesting","/ˈɪntrəstɪŋ/","thú vị"],["wonderful","/ˈwʌndəfl/","tuyệt vời"],["clever","/ˈklevə(r)/","thông minh"],["educational","/ˌedʒuˈkeɪʃənl/","mang tính giáo dục"]];
 // Theo thứ tự của TV7: [loại từ, câu ví dụ, nghĩa của câu]
@@ -47,11 +47,24 @@ function npTv7(){giaoDien(1);
     muc("Từ để hỏi (Wh-)",["What","Who","Where","When","What time","Why","Which","How","How often","How long","How many"],"<b>Where do you watch TV?</b><br><span class=\"mut\">Bạn xem TV ở đâu?</span>"),
     muc("Liên từ: and, but, so",["and","but","so"],"<b>I was tired, so I went to bed.</b><br><span class=\"mut\">Em mệt nên em đi ngủ.</span>"),
     nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
-const TV7_BAI=[["Nhìn hình, chọn từ",10],["Nghe, chọn hình",10],["Nhìn hình, viết từ",14],["Điền từ vào câu",12],["Nâng cao: đọc định nghĩa, chọn từ",12],["Ngữ pháp: từ để hỏi",12],["Ngữ pháp: and, but, so",12]];
+// Phát âm Unit 7: /θ/ và /ð/
+const TV7_AM={"θ":["think","thank","three","theatre","thirty","month","Thursday","tooth","mouth","birthday","thing","healthy"],"ð":["this","that","there","these","those","they","mother","father","brother","weather","together","than"]};
+const TV7_AMCUA=w=>TV7_AM["θ"].includes(w)?"θ":"ð";
+function paTv7(){giaoDien(1);
+  const muc=(am,cach)=>{const k=theMoi("card tvc",`<b class="tu-moi">/${am}/</b><p style="margin:8px 0 12px">${cach}</p>`),l=theMoi("chon dien");
+    TV7_AM[am].forEach(w=>l.append(nut("🔊 "+w,"",()=>docTv7(w))));l.style.gridTemplateColumns="1fr 1fr";k.append(l);return k};
+  M().replaceChildren(theMoi("card","<h2>Học phát âm</h2><p class=\"mut\">Bấm vào từ để nghe rồi đọc theo.</p>"),
+    muc("θ","Đặt đầu lưỡi giữa hai hàm răng và thổi hơi nhẹ. Cổ họng <b>không rung</b>."),
+    muc("ð","Đặt đầu lưỡi giữa hai hàm răng và phát ra tiếng. Cổ họng <b>rung</b>."),
+    nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
+// Bài 8: [từ, âm]. Bài 9: bốn từ, một từ có âm khác.
+const tv7Bai8=()=>{const a=m=>tron([...TV7_AM[m]]).slice(0,6).map(w=>[w,m]);return tron([...a("θ"),...a("ð")])};
+const tv7Bai9=()=>[...Array(10)].map((x,i)=>{const le=i%2?"θ":"ð",chung=le=="θ"?"ð":"θ",w=tron([...TV7_AM[le]])[0];return [w,tron([w,...tron([...TV7_AM[chung]]).slice(0,3)])]});
+const TV7_BAI=[["Nhìn hình, chọn từ",10],["Nghe, chọn hình",10],["Nhìn hình, viết từ",14],["Điền từ vào câu",12],["Nâng cao: đọc định nghĩa, chọn từ",12],["Ngữ pháp: từ để hỏi",12],["Ngữ pháp: and, but, so",12],["Phát âm: nghe, chọn /θ/ hay /ð/",12],["Phát âm: tìm từ có âm khác",10]];
 // Những cặp tranh dễ nhầm (đánh số từ 0) không đưa vào cùng một câu
 const TV7_NHAM=[[5,8],[9,6],[9,2],[9,3],[9,4],[9,5],[9,8],[2,3],[2,4],[4,5],[4,7],
   [15,2],[15,18],[15,19],[17,6],[18,20],[18,4],[18,7],[18,3],[20,4],[20,8],[20,5],[20,1],[21,9],[21,0],[21,1],[10,11],[10,20],[9,4],[22,0],[22,9],[22,19],[22,1],[23,14],[23,9],[14,0],[14,16]];
-const theTv7=()=>!(coNghe6()||S.ma=="MS001")?"":card("📺 Unit 7 – Television",`<p class="mut" style="margin:0">Tiếng Anh 6. Làm xong mỗi bài được ${XU_BAI} xu.</p><button class="unit" onclick="hocTv7()"><i>📖</i><div><b>Học từ</b><span class="mut">${TV7.length} từ, bấm vào loa để nghe</span></div></button><button class="unit" onclick="npTv7()"><i>📝</i><div><b>Ghi nhớ ngữ pháp</b><span class="mut">Từ để hỏi; and, but, so</span></div></button>`+TV7_BAI.map(([ten,n],i)=>{const d=B.cao["7-"+(i+1)];return `<button class="unit" onclick="moTv7(${i+1})"><i>${i+1}</i><div><b>${ten}</b><span class="mut">${d==null?n+" câu, chưa làm":`Đúng nhiều nhất ${d}/${n} câu`}</span></div>${d==null?"":`<span class="tag">🪙 ${XU_BAI}</span>`}</button>`}).join(""));
+const theTv7=()=>!(coNghe6()||S.ma=="MS001")?"":card("📺 Unit 7 – Television",`<p class="mut" style="margin:0">Tiếng Anh 6. Làm xong mỗi bài được ${XU_BAI} xu.</p><button class="unit" onclick="hocTv7()"><i>📖</i><div><b>Học từ</b><span class="mut">${TV7.length} từ, bấm vào loa để nghe</span></div></button><button class="unit" onclick="npTv7()"><i>📝</i><div><b>Ghi nhớ ngữ pháp</b><span class="mut">Từ để hỏi; and, but, so</span></div></button><button class="unit" onclick="paTv7()"><i>🗣️</i><div><b>Học phát âm</b><span class="mut">Âm /θ/ và /ð/</span></div></button>`+TV7_BAI.map(([ten,n],i)=>{const d=B.cao["7-"+(i+1)];return `<button class="unit" onclick="moTv7(${i+1})"><i>${i+1}</i><div><b>${ten}</b><span class="mut">${d==null?n+" câu, chưa làm":`Đúng nhiều nhất ${d}/${n} câu`}</span></div>${d==null?"":`<span class="tag">🪙 ${XU_BAI}</span>`}</button>`}).join(""));
 const docTv7=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)};
 const theMoi=(lop,h="")=>{const e=document.createElement("div");e.className=lop;e.innerHTML=h;return e};
 const loaTv7=t=>{const b=nut(LOA,"loa vua",()=>docTv7(t));b.setAttribute("aria-label","Nghe từ");return b};
@@ -73,7 +86,7 @@ function phaoBong(){
 function moTv7(bai){
   // Mỗi lượt một nửa từ cũ, một nửa từ mới, chọn ngẫu nhiên. Máy chủ nhận tối đa 14 câu một bài.
   const moi=[...Array(10)].map((x,j)=>14+j), lay=(a,m)=>tron([...a]).slice(0,m), tu=(cu,m)=>tron([...lay([...Array(cu).keys()],m),...lay(moi,m)]);
-  const [ten]=TV7_BAI[bai-1], ds=bai>5?lay(bai==6?TV7_WH:TV7_LT,12):bai==4?tron([...lay(TV7_CAU,6),...lay(TV7_CAU_MOI,6)]):bai==3?tu(14,7):bai==5?tu(14,6):tu(10,5), kq=[];
+  const [ten]=TV7_BAI[bai-1], ds=bai==8?tv7Bai8():bai==9?tv7Bai9():bai>5?lay(bai==6?TV7_WH:TV7_LT,12):bai==4?tron([...lay(TV7_CAU,6),...lay(TV7_CAU_MOI,6)]):bai==3?tu(14,7):bai==5?tu(14,6):tu(10,5), kq=[];
   const khac=i=>{const r=[];for(const j of tron([...Array(10).keys(),...moi])){if(j!==i&&r.length<3&&![i,...r].some(x=>TV7_NHAM.some(([a,b])=>(a==x&&b==j)||(a==j&&b==x))))r.push(j)}return r};
   // Bài 5: từ nhiễu cùng loại từ trước, để học sinh phải đọc kĩ định nghĩa.
   const nhieu=i=>{const r=[],cung=j=>TV7_VD[j][0]==TV7_VD[i][0];for(const j of tron([...TV7.keys()]).sort((a,b)=>cung(b)-cung(a))){if(j!==i&&r.length<3&&!TV7_NHAM.some(([a,b])=>(a==i&&b==j)||(a==j&&b==i)))r.push(j)}return r};
@@ -91,6 +104,12 @@ function moTv7(bai){
     const viet=(dapAn,giai,docLen)=>{const h=theMoi("nhap",'<input autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Câu trả lời">'),o=h.firstChild;
       const b=nut("Kiểm tra","go",()=>{const t=o.value.trim().toLowerCase().replace(/\s+/g," ");if(!t)return o.focus();o.disabled=true;b.remove();docTv7(docLen);cham(t===dapAn.toLowerCase(),(t===dapAn.toLowerCase()?"Đúng rồi! ":"Đáp án: ")+giai)});
       o.onkeydown=e=>{if(e.key=="Enter")b.click()};c.append(h,b)};
+    if(bai==8){const [w,am]=ds[k],h=theMoi("hoi",w),l=theMoi("chon dien"),lc=["θ","ð"];h.style.textAlign="center";c.append(loaTv7(w),h,l);docTv7(w);
+      lc.forEach(v=>l.append(nut("/"+v+"/","",e=>{[...l.children].forEach((b,j)=>{b.disabled=true;if(lc[j]===am)b.classList.add("dung")});
+        if(v!==am)e.currentTarget.classList.add("sai");else docTv7(w);cham(v===am,(v===am?"Đúng rồi! ":"Đáp án: ")+`<b>${w}</b> có âm /${am}/`)})));scrollTo(0,0);return}
+    if(bai==9){const [w,bon]=ds[k],l=theMoi("chon dien");c.append(theMoi("goi","Ba từ có âm th giống nhau. Em chọn từ còn lại."),l);
+      bon.forEach(v=>l.append(nut(v,"",e=>{[...l.children].forEach((b,j)=>{b.disabled=true;if(bon[j]===w)b.classList.add("dung")});
+        if(v!==w)e.currentTarget.classList.add("sai");else docTv7(w);cham(v===w,(v===w?"Đúng rồi! ":"Đáp án: ")+`<b>${w}</b> có âm /${TV7_AMCUA(w)}/, ba từ kia có âm /${TV7_AMCUA(bon.find(x=>x!==w))}/`)})));scrollTo(0,0);return}
     if(bai>5){const [van,w,sai]=ds[k],h=theMoi("hoi",van),l=theMoi("chon dien"),lc=sai?tron([w,...sai]):["and","but","so"];h.lang="en";
       lc.forEach(v=>l.append(nut(v,"",e=>{[...l.children].forEach((b,j)=>{b.disabled=true;if(lc[j]===w)b.classList.add("dung")});
         if(v!==w)e.currentTarget.classList.add("sai");else docTv7(van.split("–")[0].replace("___",w));
