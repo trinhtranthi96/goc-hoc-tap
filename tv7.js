@@ -19,6 +19,14 @@ function hocTv7(){giaoDien(1);const ds=[theMoi("card","<h2>Học từ</h2><p cla
     const vd=theMoi("vidu",`<div style="flex:1"><b>${cau}</b><br><span class="mut">${nghia}</span></div>`);
     const l=nut(LOA,"loa nho",()=>docTv7(cau));l.setAttribute("aria-label","Nghe câu ví dụ");vd.append(l);k.append(vd);ds.push(k)});
   M().replaceChildren(...ds,nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
+// Pháo bông khi trả lời đúng: 3 chùm tia nổ lần lượt.
+function phaoBong(){
+  if(!document.body.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const mau=["#ff3d7f","#ffb300","#1d9bf0","#22b455","#a855f7","#ff5a1f"];
+  [[.25,.3],[.75,.22],[.5,.45]].forEach(([px,py],c)=>{for(let i=0;i<28;i++){const e=document.createElement("i"),m=mau[(c*2+i%2)%mau.length],g=i/28*Math.PI*2,r=(i%2?70:120)+Math.random()*25;
+    e.className="giayhoa";e.style.cssText=`left:${px*100}%;top:${py*100}%;width:10px;height:10px;border-radius:50%;background:${m};box-shadow:0 0 8px 2px ${m};opacity:0`;document.body.append(e);
+    const x=Math.cos(g)*r,y=Math.sin(g)*r;
+    e.animate([{transform:"translate(0,0) scale(1.3)",opacity:1},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${x*1.1}px,${y+60}px) scale(.2)`,opacity:0}],{duration:1200,delay:c*250,easing:"ease-out"}).onfinish=()=>e.remove()}})}
 function moTv7(bai){
   const [ten,n]=TV7_BAI[bai-1], ds=bai==4?TV7_CAU:tron([...Array(bai==3?14:10).keys()]), kq=[];
   const khac=i=>{const r=[];for(const j of tron([...Array(10).keys()])){if(j!==i&&r.length<3&&![i,...r].some(x=>TV7_NHAM.some(([a,b])=>(a==x&&b==j)||(a==j&&b==x))))r.push(j)}return r};
@@ -28,7 +36,7 @@ function moTv7(bai){
     const dau=theMoi("dau",`<div class="vach">${ds.map((x,j)=>`<i class="${j<k?"xong":j==k?"nay":""}"></i>`).join("")}</div>`);
     const thoat=nut("✕","thoat",()=>go("Bài tập"));thoat.setAttribute("aria-label","Thoát");dau.prepend(thoat);
     const c=theMoi("card",`<h2>${ten}</h2>`);M().replaceChildren(dau,c);
-    const cham=(dung,giai)=>{kq.push(dung?1:0);not(dung?[659,880]:[220],dung?"triangle":"sine",.2);
+    const cham=(dung,giai)=>{kq.push(dung?1:0);not(dung?[659,880]:[220],dung?"triangle":"sine",.2);if(dung)phaoBong();
       c.append(theMoi("bao"+(dung?" vui":""),giai),nut("Tiếp tục","go",cau));c.lastChild.scrollIntoView({block:"nearest"})};
     const chon=(lop,ds4,dung,giai)=>{const l=theMoi("chon "+lop);if(lop=="tranh")l.style.gridTemplateColumns="1fr 1fr";
       ds4.forEach(([h,v])=>l.append(nut(h,"",e=>{[...l.children].forEach((b,j)=>{b.disabled=true;if(ds4[j][1]===dung)b.classList.add("dung")});
