@@ -6,13 +6,14 @@ const TV7_CAU=[["My favourite ___ is VTV7.","channel","kênh"],["Millions of ___
 const TV7_BAI=[["Nhìn hình, chọn từ",10],["Nghe, chọn hình",10],["Nhìn hình, viết từ",14],["Điền từ vào câu",6]];
 // Những cặp tranh dễ nhầm (đánh số từ 0) không đưa vào cùng một câu
 const TV7_NHAM=[[5,8],[9,6],[9,2],[9,3],[9,4],[9,5],[9,8],[2,3],[2,4],[4,5],[4,7]];
-const theTv7=()=>!(coNghe6()||S.ma=="MS001")?"":card("📺 Từ vựng Unit 7 – Television",`<p class="mut" style="margin:0">Tiếng Anh 6. Làm xong mỗi bài được ${XU_BAI} xu.</p><button class="unit" onclick="hocTv7()"><i>📖</i><div><b>Học từ</b><span class="mut">14 từ, bấm vào tranh để nghe</span></div></button>`+TV7_BAI.map(([ten,n],i)=>{const d=B.cao["7-"+(i+1)];return `<button class="unit" onclick="moTv7(${i+1})"><i>${i+1}</i><div><b>${ten}</b><span class="mut">${d==null?n+" câu, chưa làm":`Đúng nhiều nhất ${d}/${n} câu`}</span></div>${d==null?"":`<span class="tag">🪙 ${XU_BAI}</span>`}</button>`}).join(""));
+const theTv7=()=>!(coNghe6()||S.ma=="MS001")?"":card("📺 Từ vựng Unit 7 – Television",`<p class="mut" style="margin:0">Tiếng Anh 6. Làm xong mỗi bài được ${XU_BAI} xu.</p><button class="unit" onclick="hocTv7()"><i>📖</i><div><b>Học từ</b><span class="mut">14 từ, bấm vào loa để nghe</span></div></button>`+TV7_BAI.map(([ten,n],i)=>{const d=B.cao["7-"+(i+1)];return `<button class="unit" onclick="moTv7(${i+1})"><i>${i+1}</i><div><b>${ten}</b><span class="mut">${d==null?n+" câu, chưa làm":`Đúng nhiều nhất ${d}/${n} câu`}</span></div>${d==null?"":`<span class="tag">🪙 ${XU_BAI}</span>`}</button>`}).join(""));
 const docTv7=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)};
 const theMoi=(lop,h="")=>{const e=document.createElement("div");e.className=lop;e.innerHTML=h;return e};
-function hocTv7(){giaoDien(1);const k=theMoi("card","<h2>Học từ</h2>");
-  TV7.forEach(([w,a,n],i)=>k.append(nut(`<img class="hinh" src="tv7/${i+1}.jpg" alt=""><div><b>${w}</b><br>${a}<br><span class="mut">${n}</span></div>`,"unit",()=>docTv7(w))));
-  [...k.querySelectorAll(".unit")].forEach(b=>{b.style.flexDirection="column";b.style.textAlign="center"});
-  M().replaceChildren(k,nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
+const loaTv7=t=>{const b=nut(LOA,"loa vua",()=>docTv7(t));b.setAttribute("aria-label","Nghe từ");return b};
+function hocTv7(){giaoDien(1);const ds=[theMoi("card","<h2>Học từ</h2><p class=\"mut\">Bấm vào cái loa để nghe.</p>")];
+  TV7.forEach(([w,a,n],i)=>{const k=theMoi("card",`<img class="hinh" src="tv7/${i+1}.jpg" alt=""><div style="text-align:center;margin-bottom:12px"><b>${w}</b><br>${a}<br><span class="mut">${n}</span></div>`);
+    k.firstChild.onclick=()=>docTv7(w);k.append(loaTv7(w));ds.push(k)});
+  M().replaceChildren(...ds,nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
 function moTv7(bai){
   const [ten,n]=TV7_BAI[bai-1], ds=bai==4?TV7_CAU:tron([...Array(bai==3?14:10).keys()]), kq=[];
   const khac=i=>{const r=[];for(const j of tron([...Array(10).keys()])){if(j!==i&&r.length<3&&![i,...r].some(x=>TV7_NHAM.some(([a,b])=>(a==x&&b==j)||(a==j&&b==x))))r.push(j)}return r};
@@ -32,7 +33,7 @@ function moTv7(bai){
       o.onkeydown=e=>{if(e.key=="Enter")b.click()};c.append(h,b)};
     const anh=i=>theMoi("",`<img class="hinh" src="tv7/${i+1}.jpg" alt="Tranh câu hỏi">`), i=ds[k];
     if(bai==1){c.append(anh(i));chon("dien",tron([i,...khac(i)]).map(j=>[TV7[j][0],j]),i,`<b>${TV7[i][0]}</b>: ${TV7[i][2]}`)}
-    else if(bai==2){c.append(nut("🔊 Nghe từ","go phu",()=>docTv7(TV7[i][0])));docTv7(TV7[i][0]);chon("tranh",tron([i,...khac(i)]).map(j=>[`<img src="tv7/${j+1}.jpg" alt="">`,j]),i,`<b>${TV7[i][0]}</b>: ${TV7[i][2]}`)}
+    else if(bai==2){c.append(loaTv7(TV7[i][0]));docTv7(TV7[i][0]);chon("tranh",tron([i,...khac(i)]).map(j=>[`<img src="tv7/${j+1}.jpg" alt="">`,j]),i,`<b>${TV7[i][0]}</b>: ${TV7[i][2]}`)}
     else if(bai==3){const [w,,nghia]=TV7[i];c.append(anh(i),theMoi("hoi",nghia),theMoi("mau cau",w.split(" ").map(t=>t[0]+" _".repeat(t.length-1)).join(" &nbsp; ")));viet(w,`<b>${w}</b>`,w)}
     else{const [van,w,goiY]=i;c.append(theMoi("hoi",van),theMoi("goi","Gợi ý: "+goiY));viet(w,`<b>${w}</b>`,van.replace("___",w))}
     scrollTo(0,0)})()}
