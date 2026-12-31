@@ -1,0 +1,51 @@
+// Từ vựng Unit 7 Television – Tiếng Anh 6. 4 bài, làm xong bài nào được xu bài đó (máy chủ Google cộng, làm lại không cộng thêm). Tranh ở tv7/.
+// [từ, phiên âm, nghĩa]; tranh số i nằm ở tv7/i.jpg
+const TV7=[["channel","/ˈtʃænl/","kênh truyền hình"],["viewer","/ˈvjuːə(r)/","người xem"],["talent show","/ˈtælənt ʃəʊ/","chương trình tìm kiếm tài năng"],["game show","/ˈɡeɪm ʃəʊ/","trò chơi truyền hình"],["comedy","/ˈkɒmədi/","hài kịch"],["animated film","/ˈænɪmeɪtɪd fɪlm/","phim hoạt hình chiếu rạp"],["educational programme","/ˌedʒuˈkeɪʃənl ˈprəʊɡræm/","chương trình giáo dục"],["character","/ˈkærəktə(r)/","nhân vật"],["cartoon","/kɑːˈtuːn/","phim hoạt hình trên TV"],["programme","/ˈprəʊɡræm/","chương trình"],["interesting","/ˈɪntrəstɪŋ/","thú vị"],["wonderful","/ˈwʌndəfl/","tuyệt vời"],["clever","/ˈklevə(r)/","thông minh"],["educational","/ˌedʒuˈkeɪʃənl/","mang tính giáo dục"]];
+// Bài 4: [câu, đáp án, gợi ý]
+const TV7_CAU=[["My favourite ___ is VTV7.","channel","kênh"],["Millions of ___ watch this show every week.","viewers","người xem, số nhiều"],["Jerry is a ___ mouse. He can always run away from Tom.","clever","thông minh"],["This programme is ___. We learn a lot from it.","educational","mang tính giáo dục"],["I like the Fox Teacher. He is my favourite ___.","character","nhân vật"],["The film is very ___. I want to watch it again.","interesting","thú vị"]];
+const TV7_BAI=[["Nhìn hình, chọn từ",10],["Nghe, chọn hình",10],["Nhìn hình, viết từ",14],["Điền từ vào câu",6]];
+// Những cặp tranh dễ nhầm (đánh số từ 0) không đưa vào cùng một câu
+const TV7_NHAM=[[5,8],[9,6],[9,2],[9,3],[9,4],[9,5],[9,8],[2,3],[2,4],[4,5],[4,7]];
+const theTv7=()=>!(coNghe6()||S.ma=="MS001")?"":card("📺 Từ vựng Unit 7 – Television",`<p class="mut" style="margin:0">Tiếng Anh 6. Làm xong mỗi bài được ${XU_BAI} xu.</p><button class="unit" onclick="hocTv7()"><i>📖</i><div><b>Học từ</b><span class="mut">14 từ, bấm vào tranh để nghe</span></div></button>`+TV7_BAI.map(([ten,n],i)=>{const d=B.cao["7-"+(i+1)];return `<button class="unit" onclick="moTv7(${i+1})"><i>${i+1}</i><div><b>${ten}</b><span class="mut">${d==null?n+" câu, chưa làm":`Đúng nhiều nhất ${d}/${n} câu`}</span></div>${d==null?"":`<span class="tag">🪙 ${XU_BAI}</span>`}</button>`}).join(""));
+const docTv7=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)};
+const theMoi=(lop,h="")=>{const e=document.createElement("div");e.className=lop;e.innerHTML=h;return e};
+function hocTv7(){giaoDien(1);const k=theMoi("card","<h2>Học từ</h2>");
+  TV7.forEach(([w,a,n],i)=>k.append(nut(`<img class="hinh" src="tv7/${i+1}.jpg" alt=""><div><b>${w}</b><br>${a}<br><span class="mut">${n}</span></div>`,"unit",()=>docTv7(w))));
+  [...k.querySelectorAll(".unit")].forEach(b=>{b.style.flexDirection="column";b.style.textAlign="center"});
+  M().replaceChildren(k,nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
+function moTv7(bai){
+  const [ten,n]=TV7_BAI[bai-1], ds=bai==4?TV7_CAU:tron([...Array(bai==3?14:10).keys()]), kq=[];
+  const khac=i=>{const r=[];for(const j of tron([...Array(10).keys()])){if(j!==i&&r.length<3&&![i,...r].some(x=>TV7_NHAM.some(([a,b])=>(a==x&&b==j)||(a==j&&b==x))))r.push(j)}return r};
+  (function cau(){
+    const k=kq.length;if(k==ds.length)return xongTv7(bai,kq);
+    giaoDien(1,1);
+    const dau=theMoi("dau",`<div class="vach">${ds.map((x,j)=>`<i class="${j<k?"xong":j==k?"nay":""}"></i>`).join("")}</div>`);
+    const thoat=nut("✕","thoat",()=>go("Bài tập"));thoat.setAttribute("aria-label","Thoát");dau.prepend(thoat);
+    const c=theMoi("card",`<h2>${ten}</h2>`);M().replaceChildren(dau,c);
+    const cham=(dung,giai)=>{kq.push(dung?1:0);not(dung?[659,880]:[220],dung?"triangle":"sine",.2);
+      c.append(theMoi("bao"+(dung?" vui":""),giai),nut("Tiếp tục","go",cau));c.lastChild.scrollIntoView({block:"nearest"})};
+    const chon=(lop,ds4,dung,giai)=>{const l=theMoi("chon "+lop);if(lop=="tranh")l.style.gridTemplateColumns="1fr 1fr";
+      ds4.forEach(([h,v])=>l.append(nut(h,"",e=>{[...l.children].forEach((b,j)=>{b.disabled=true;if(ds4[j][1]===dung)b.classList.add("dung")});
+        if(v!==dung)e.currentTarget.classList.add("sai");cham(v===dung,giai)})));c.append(l)};
+    const viet=(dapAn,giai,docLen)=>{const h=theMoi("nhap",'<input autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Câu trả lời">'),o=h.firstChild;
+      const b=nut("Kiểm tra","go",()=>{const t=o.value.trim().toLowerCase().replace(/\s+/g," ");if(!t)return o.focus();o.disabled=true;b.remove();docTv7(docLen);cham(t===dapAn,(t===dapAn?"Đúng rồi! ":"Đáp án: ")+giai)});
+      o.onkeydown=e=>{if(e.key=="Enter")b.click()};c.append(h,b)};
+    const anh=i=>theMoi("",`<img class="hinh" src="tv7/${i+1}.jpg" alt="Tranh câu hỏi">`), i=ds[k];
+    if(bai==1){c.append(anh(i));chon("dien",tron([i,...khac(i)]).map(j=>[TV7[j][0],j]),i,`<b>${TV7[i][0]}</b>: ${TV7[i][2]}`)}
+    else if(bai==2){c.append(nut("🔊 Nghe từ","go phu",()=>docTv7(TV7[i][0])));docTv7(TV7[i][0]);chon("tranh",tron([i,...khac(i)]).map(j=>[`<img src="tv7/${j+1}.jpg" alt="">`,j]),i,`<b>${TV7[i][0]}</b>: ${TV7[i][2]}`)}
+    else if(bai==3){const [w,,nghia]=TV7[i];c.append(anh(i),theMoi("hoi",nghia),theMoi("mau cau",w.split(" ").map(t=>t[0]+" _".repeat(t.length-1)).join(" &nbsp; ")));viet(w,`<b>${w}</b>`,w)}
+    else{const [van,w,goiY]=i;c.append(theMoi("hoi",van),theMoi("goi","Gợi ý: "+goiY));viet(w,`<b>${w}</b>`,van.replace("___",w))}
+    scrollTo(0,0)})()}
+async function xongTv7(bai,kq){
+  const d=kq.reduce((a,x)=>a+x,0),n=kq.length;let them;giaoDien(1);
+  if(THAT){B.cho.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),unit:7,bai,kq,noi:[]});luu();
+    const ma=KHO,k=theMoi("card",`<p style="text-align:center">Đang gửi bài cho cô...</p>`);M().replaceChildren(k);
+    const thu=async()=>{try{if(dangGui)await dangGui.catch(()=>{});return await guiCho()}catch(e){return null}};
+    const gui=async()=>{them=await thu();if(ma!=KHO||!TK||!k.isConnected)return;
+      if(them==null){k.innerHTML="<p><b>Chưa gửi được bài.</b> Bài đã được giữ trên máy này. Em kiểm tra mạng rồi bấm gửi lại.</p>";k.append(nut("Gửi lại","go",e=>{e.currentTarget.disabled=true;gui()}));return}
+      ketQuaTv7(bai,d,n,them)};
+    return gui()}
+  ketQuaTv7(bai,d,n,congDiem(7,bai,d))}
+function ketQuaTv7(bai,d,n,them){
+  M().innerHTML=card("",`<div style="text-align:center"><b>Em đã xong bài "${TV7_BAI[bai-1][0]}", đúng ${d}/${n} câu!</b><div><span class="num">+${them}</span> xu</div><p class="mut">${them?`Heo của em có ${tong} xu.`:"Em đã nhận xu của bài này rồi. Em làm bài khác để nhận thêm nhé."}</p></div>`);
+  M().append(...(bai<4?[nut("Làm tiếp: "+TV7_BAI[bai][0],"go",()=>moTv7(bai+1))]:[]),nut("Về danh sách bài","go phu",()=>go("Bài tập")),nut("Làm lại bài này","go phu",()=>moTv7(bai)));scrollTo(0,0);chucMung(90)}
