@@ -1,6 +1,8 @@
 // Từ vựng Unit 7 Television – Tiếng Anh 6. 4 bài, làm xong bài nào được xu bài đó (máy chủ Google cộng, làm lại không cộng thêm). Tranh ở tv7/.
 // [từ, phiên âm, nghĩa]; tranh số i nằm ở tv7/i.jpg
 const TV7=[["channel","/ˈtʃænl/","kênh truyền hình"],["viewer","/ˈvjuːə(r)/","người xem"],["talent show","/ˈtælənt ʃəʊ/","chương trình tìm kiếm tài năng"],["game show","/ˈɡeɪm ʃəʊ/","trò chơi truyền hình"],["comedy","/ˈkɒmədi/","hài kịch"],["animated film","/ˈænɪmeɪtɪd fɪlm/","phim hoạt hình chiếu rạp"],["educational programme","/ˌedʒuˈkeɪʃənl ˈprəʊɡræm/","chương trình giáo dục"],["character","/ˈkærəktə(r)/","nhân vật"],["cartoon","/kɑːˈtuːn/","phim hoạt hình trên TV"],["programme","/ˈprəʊɡræm/","chương trình"],["interesting","/ˈɪntrəstɪŋ/","thú vị"],["wonderful","/ˈwʌndəfl/","tuyệt vời"],["clever","/ˈklevə(r)/","thông minh"],["educational","/ˌedʒuˈkeɪʃənl/","mang tính giáo dục"]];
+// Theo thứ tự của TV7: [loại từ, câu ví dụ, nghĩa của câu]
+const TV7_VD=[["n","I watch cartoons on this channel every evening.","Tối nào em cũng xem hoạt hình trên kênh này."],["n","I am a young viewer of VTV7.","Em là một khán giả nhỏ tuổi của VTV7."],["n","My sister wants to sing in a talent show.","Chị em muốn hát trong một chương trình tìm kiếm tài năng."],["n","My family watches a game show after dinner.","Cả nhà em xem trò chơi truyền hình sau bữa tối."],["n","My dad laughs a lot when he watches a comedy.","Bố em cười rất nhiều khi xem hài kịch."],["n","We watched an animated film at the weekend.","Cuối tuần chúng em đã xem một bộ phim hoạt hình."],["n","This educational programme helps me learn English.","Chương trình giáo dục này giúp em học tiếng Anh."],["n","Doraemon is my favourite character.","Doraemon là nhân vật em thích nhất."],["n","I often watch a cartoon after school.","Em thường xem phim hoạt hình sau giờ học."],["n","What time is your favourite programme on?","Chương trình bạn thích chiếu lúc mấy giờ?"],["adj","The story about animals is very interesting.","Câu chuyện về các con vật rất thú vị."],["adj","We had a wonderful Tet holiday.","Chúng em đã có một kì nghỉ Tết tuyệt vời."],["adj","My little brother is a clever boy.","Em trai mình là một cậu bé thông minh."],["adj","This video is fun and educational.","Video này vui và mang tính giáo dục."]];
 // Bài 4: [câu, đáp án, gợi ý]
 const TV7_CAU=[["My favourite ___ is VTV7.","channel","kênh"],["Millions of ___ watch this show every week.","viewers","người xem, số nhiều"],["Jerry is a ___ mouse. He can always run away from Tom.","clever","thông minh"],["This programme is ___. We learn a lot from it.","educational","mang tính giáo dục"],["I like the Fox Teacher. He is my favourite ___.","character","nhân vật"],["The film is very ___. I want to watch it again.","interesting","thú vị"]];
 const TV7_BAI=[["Nhìn hình, chọn từ",10],["Nghe, chọn hình",10],["Nhìn hình, viết từ",14],["Điền từ vào câu",6]];
@@ -11,8 +13,11 @@ const docTv7=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();cons
 const theMoi=(lop,h="")=>{const e=document.createElement("div");e.className=lop;e.innerHTML=h;return e};
 const loaTv7=t=>{const b=nut(LOA,"loa vua",()=>docTv7(t));b.setAttribute("aria-label","Nghe từ");return b};
 function hocTv7(){giaoDien(1);const ds=[theMoi("card","<h2>Học từ</h2><p class=\"mut\">Bấm vào cái loa để nghe.</p>")];
-  TV7.forEach(([w,a,n],i)=>{const k=theMoi("card",`<img class="hinh" src="tv7/${i+1}.jpg" alt=""><div style="text-align:center;margin-bottom:12px"><b>${w}</b><br>${a}<br><span class="mut">${n}</span></div>`);
-    k.firstChild.onclick=()=>docTv7(w);k.append(loaTv7(w));ds.push(k)});
+  TV7.forEach(([w,a,n],i)=>{const [loai,cau,nghia]=TV7_VD[i];
+    const k=theMoi("card",`<img class="hinh" src="tv7/${i+1}.jpg" alt=""><div style="text-align:center;margin-bottom:12px"><b>${w} (${loai})</b><br>${a}<br><span class="mut">${n}</span></div>`);
+    k.firstChild.onclick=()=>docTv7(w);k.append(loaTv7(w));
+    const vd=theMoi("",`<div style="flex:1"><b>${cau}</b><br><span class="mut">${nghia}</span></div>`);vd.style.cssText="display:flex;align-items:center;gap:10px;border-top:2px solid var(--line);padding-top:12px";
+    const l=nut(LOA,"loa nho",()=>docTv7(cau));l.setAttribute("aria-label","Nghe câu ví dụ");vd.append(l);k.append(vd);ds.push(k)});
   M().replaceChildren(...ds,nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
 function moTv7(bai){
   const [ten,n]=TV7_BAI[bai-1], ds=bai==4?TV7_CAU:tron([...Array(bai==3?14:10).keys()]), kq=[];
