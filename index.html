@@ -81,8 +81,8 @@ body.cho{color-scheme:light;--bg:#ffe9a3;--card:#fffaf0;--ink:#4a2c12;--mut:#7a5
 <div class="demo" id="demo">Bản mẫu: học sinh và số liệu đều là giả. Xu làm bài chỉ lưu trên máy này.</div><main id="m"></main></div></div>
 <script src="cau-hinh.js?v=6"></script>
 <script src="units.js?v=6"></script>
-<script src="nghe6.js?v=1"></script>
-<script src="tv7.js?v=16"></script>
+<script src="nghe6.js?v=2"></script>
+<script src="tv7.js?v=16"></script><script src="nghe7.js?v=1"></script>
 <script>
 // cau-hinh.js có địa chỉ máy chủ Google thì trang chạy thật (đăng nhập, ghi xu vào bảng). Không có thì là bản mẫu với dữ liệu giả dưới đây.
 const MAY_CHU=window.MAY_CHU||"", THAT=!!MAY_CHU;
@@ -172,8 +172,8 @@ function phat(u,ten,cham=0){clearTimeout(henPhat);if(tieng)tieng.pause();const t
 // Đề thi thử lớp 1 là trang riêng lop1.html, không cần đăng nhập. Ở đây chỉ hiện đường dẫn cho học sinh lớp 1 và tài khoản mẫu.
 const coDe1=()=>!THAT||S.ma=="MS001"||/(^|\D)1(\D|$)/.test(S.lop||"");
 const theDe1=()=>!coDe1()?"":card("📝 Đề thi thử học kì 1",`<p class="mut" style="margin:0">Tiếng Anh 1. Đọc và Viết, mỗi đề 10 điểm. Phần này chưa tính xu.</p>`+[1,2,3,4,5].map(n=>`<a class="unit" style="text-decoration:none" href="lop1.html#de-${n}"><i>${n}</i><div><b>Đề ${n}</b><span class="mut">6 bài, 26 câu</span></div></a>`).join(""));
-function dsBai(){if(THAT&&!S.baiTap)return theTv7()+theDe1()+theNghe6();   // lớp chưa có bài theo unit (lớp 6) chỉ thấy đề nghe
-  return theTv7()+theDe1()+theNghe6()+card("✏️ Bài tập Tiếng Anh 2 – Học kỳ 2",`<p class="mut" style="margin:0">Mỗi unit có nhiều bài ngắn. Làm xong mỗi bài được ${XU_BAI} xu.</p>`+Object.keys(TEN_UNIT).map(u=>{
+function dsBai(){if(THAT&&!S.baiTap)return theTv7()+theNghe7()+theDe1()+theNghe6();   // lớp chưa có bài theo unit (lớp 6) chỉ thấy đề nghe
+  return theTv7()+theNghe7()+theDe1()+theNghe6()+card("✏️ Bài tập Tiếng Anh 2 – Học kỳ 2",`<p class="mut" style="margin:0">Mỗi unit có nhiều bài ngắn. Làm xong mỗi bài được ${XU_BAI} xu.</p>`+Object.keys(TEN_UNIT).map(u=>{
   const co=UNITS[u],d=co?daXong(u):0,n=co?co.bai.length:0;
   return `<button class="unit" ${co?`onclick="moUnit(${u})"`:"disabled"}><i>${u}</i><div><b>${TEN_UNIT[u]}</b><span class="mut">${!co?"Sắp có":d?`Đã xong ${d}/${n} bài`:n+" bài ngắn, chưa làm"}</span></div>${d?`<span class="tag">🪙 ${d*XU_BAI}/${n*XU_BAI}</span>`:""}</button>`}).join(""))
   +(!THAT&&(B.xu.length||B.dang||Object.keys(B.cao).length)?`<button class="go phu" onclick="xoaThu()">Xóa kết quả làm thử</button>`:"")}

@@ -29,11 +29,11 @@ function dich6(k){
 const coNghe6=()=>!THAT||/(^|\D)6(\D|$)/.test(S.lop||"");
 const theNghe6=()=>!coNghe6()?"":card("🎧 Bộ đề luyện nghe cuối học kỳ 1",`<p class="mut" style="margin:0">Tiếng Anh 6. Nghe và làm bài ngay trên trang này.</p>`+NGHE6.map((d,i)=>`<button class="unit" onclick="moNghe6(${i})"><i>${i+1}</i><div><b>${d.ten}</b><span class="mut">10 câu, khoảng 5 phút</span></div></button>`).join(""));
 function moNghe6(n){
-  const d=NGHE6[n],khoa="gocHocTap.nghe6."+(S.ma||"")+"."+n;
+  const d=n>=100?NGHE7[n-100]:NGHE6[n],khoa="gocHocTap.nghe6."+(S.ma||"")+"."+n;
   let chon={};try{chon=JSON.parse(localStorage.getItem(khoa)||"{}")}catch(e){}
   giaoDien(1,1);clearTimeout(henPhat);if(tieng)tieng.pause();
   const k=document.createElement("div");k.className="card";
-  k.innerHTML=`<h2 style="text-align:center">🎧 Luyện nghe – ${d.ten}</h2><p>Bấm ▶ một lần. File đã đọc mỗi phần 2 lần và có thời gian để em đọc câu hỏi.</p><div style="position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0"><audio controls preload="metadata" style="width:100%" src="${d.tieng}"></audio></div>`;
+  k.innerHTML=`<h2 style="text-align:center">🎧 Luyện nghe${n>=100?" Unit 7":""} – ${d.ten}</h2><p>Bấm ▶ một lần. File đã đọc mỗi phần 2 lần và có thời gian để em đọc câu hỏi.</p><div style="position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0"><audio controls preload="metadata" style="width:100%" src="${d.tieng}"></audio></div>`;
   const tieng6=k.querySelector("audio");tieng=tieng6;
   const cau=[...d.tf.map((c,i)=>({hoi:c[0],ds:["True","False"],dung:c[1]=="T"?0:1,i})),...d.mc.map((c,i)=>({hoi:c[0],ds:c[1].map((v,j)=>"ABCD"[j]+". "+v),dung:c[2],i:i+5}))];
   let nop=false;const o=[];
@@ -58,6 +58,6 @@ function moNghe6(n){
     bao.textContent=`Em đúng ${so}/10 câu – ${(so*0.2).toFixed(1).replace(".",",")}/2,0 điểm`;
     try{localStorage.removeItem(khoa)}catch(e){}
     const loi=document.createElement("details");loi.innerHTML="<summary>Xem lời bài nghe</summary>"+d.loi.map(t=>`<p>${t}</p>`).join("");
-    nopBai.replaceWith(nut("Làm lại","go",()=>moNghe6(n)),loi);bao.insertAdjacentHTML("beforeend","<p>👆 Nhấn đúp vào một từ tiếng Anh để xem nghĩa, phiên âm và từ loại.<br><small>n: danh từ · v: động từ · adj: tính từ · adv: trạng từ · prep: giới từ · pron: đại từ</small></p>");gan6(k);dich6(k);if(so>=8)chucMung(60)});
+    nopBai.replaceWith(nut("Làm lại","go",()=>moNghe6(n)),loi);bao.insertAdjacentHTML("beforeend","<p>👆 Nhấn đúp vào một từ tiếng Anh để xem nghĩa, phiên âm và từ loại.<br><small>n: danh từ · v: động từ · adj: tính từ · adv: trạng từ · prep: giới từ · pron: đại từ</small></p>");gan6(k);dich6(k);if(so>=8)chucMung(60);if(n>=100)nopNghe7(n-100,cau.map(c=>chon[c.i]===c.dung?1:0),bao)});
   k.append(bao,nopBai,nut("Quay lại","go phu",()=>{go("Bài tập");scrollTo(0,0)}));
   M().replaceChildren(k);scrollTo(0,0)}
