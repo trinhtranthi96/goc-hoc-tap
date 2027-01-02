@@ -1,7 +1,8 @@
 // Góc luyện nói Unit 7, gợi ý hiện sẵn, bớt dần qua 4 bậc.
 // Đúng từ 80% số từ thì câu được điểm. Đọc 5 lần chưa đạt thì cho qua, không điểm.
-// Xu: mỗi bậc 1 xu khi đạt điểm ít nhất nửa số câu. Trang thật chưa có máy chủ ghi phần này nên chỉ lưu tiến độ trên máy.
+// Xu: mỗi bậc 1 xu khi đạt điểm ít nhất nửa số câu. Máy chủ ghi mỗi bậc là bài 51-54 của Unit 7.
 const GN_DAT=.8, GN_LAN=5;
+const gnCao=(i,d)=>{const a=[d.cao[i],B.cao["7-"+(51+i)]].filter(x=>x!=null);return a.length?Math.max(...a):null};
 const gnKhoa=()=>"gocnoi.u7."+KHO;
 const gnDoc=()=>{try{return Object.assign({cao:{},nhan:{}},JSON.parse(localStorage.getItem(gnKhoa())||"{}"))}catch(e){return {cao:{},nhan:{}}}};
 const gnGhi=d=>{try{localStorage.setItem(gnKhoa(),JSON.stringify(d))}catch(e){}};
@@ -37,11 +38,11 @@ const gnDoc_=(t,cham)=>{if(TV7_MP3[t]!==undefined){docTv7(t);tv7Loa.playbackRate
 function gnCham(cau,chinh,nghe){const k=chamNoi(cau,chinh,nghe);return {co:k.co,ti:k.d<=5?Math.min(.5,k.co.filter(Boolean).length/k.co.length):k.co.filter(Boolean).length/k.co.length}}
 function moGocNoi(){leoDang=false;giaoDien(1);const d=gnDoc();
   M().replaceChildren(theMoi("card",`<h2>🎙️ Góc luyện nói – Unit 7</h2><p class="mut" style="margin:0">Chủ đề: My favourite TV programme. Đúng từ 80% thì được điểm, mỗi câu đọc tối đa ${GN_LAN} lần.</p>`),
-    ...GN.map((b,i)=>nut(`<i>${i+1}</i><div><b>${b.ten}</b><span class="mut">${d.cao[i]==null?b.mo:`Được điểm ${d.cao[i]}/${b.cau.length} câu`}</span></div>`,"unit",()=>gnBai(i))),
+    ...GN.map((b,i)=>nut(`<i>${i+1}</i><div><b>${b.ten}</b><span class="mut">${gnCao(i,d)==null?b.mo:`Được điểm ${gnCao(i,d)}/${b.cau.length} câu`}</span></div>`,"unit",()=>gnBai(i))),
     nut("Quay lại","go phu",()=>go("Bài tập")));scrollTo(0,0)}
-function gnBai(so){const bai=GN[so];let i=0,diem=0;const daNoi=[];
+function gnBai(so){const bai=GN[so];let i=0,diem=0;const daNoi=[],kq=[];
   (function cau(){
-    if(i>=bai.cau.length)return gnKet(so,diem,daNoi);
+    if(i>=bai.cau.length)return gnKet(so,diem,daNoi,kq);
     giaoDien(1,1);const q=bai.cau[i];let lan=0,xong=false,trong=0,ng=null,chinh="",mau=q.c||"";
     const dau=theMoi("dau",`<div class="vach">${bai.cau.map((x,j)=>`<i class="${j<i?"xong":j==i?"nay":""}"></i>`).join("")}</div>`);
     const th=nut("✕","thoat",()=>{if(ng)try{ng.abort()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();moGocNoi()});th.setAttribute("aria-label","Thoát");dau.prepend(th);
@@ -63,7 +64,7 @@ function gnBai(so){const bai=GN[so];let i=0,diem=0;const daNoi=[];
     else{k.append(goi,nghia);nghia.textContent=q.v+(q.am?" · "+q.am:"");const t=q.c.replace(/[.?!]$/,"").split(" ");chinh=t[t.length-1]}
     k.append(nghe,theMoi("mut",`<p style="text-align:center;margin:8px 0 4px">Nghe từng cụm:</p>`),cum,mic,bao);
     if(!q.chon){datCau()}
-    const tiep=duoc=>{if(xong)return;xong=true;if(duoc)diem++;daNoi.push(mau);mic.hidden=true;boQua.remove();
+    const tiep=duoc=>{if(xong)return;xong=true;if(duoc)diem++;kq.push(duoc?1:0);daNoi.push(mau);mic.hidden=true;boQua.remove();
       k.append(nut(i+1<bai.cau.length?"Câu tiếp theo":"Xem kết quả","go",()=>{i++;cau()}));k.lastChild.scrollIntoView({block:"nearest"})};
     // Chỉ hiện khi máy không nghe được, để em không bị kẹt. Không tính điểm.
     const boQua=nut("Máy không nghe được, đi tiếp (không tính điểm)","go phu",()=>{if(ng)try{ng.abort()}catch(e){}if(!mau)mau=q.khung;tiep(false)});
@@ -83,11 +84,11 @@ function gnBai(so){const bai=GN[so];let i=0,diem=0;const daNoi=[];
         bao.textContent=`Đúng ${pt}%. ${gnNgau(GN_CO)} Còn ${GN_LAN-lan} lần.`};
       try{ng.start();mic.disabled=true;mic.classList.add("ghi");bao.textContent="Đang nghe em nói..."}catch(e){bao.textContent="Chưa mở được micro. Em thử lại."}}
   })()}
-function gnKet(so,diem,daNoi){const bai=GN[so],n=bai.cau.length,d=gnDoc(),dat=diem>=Math.ceil(n/2);let xu=0;
+function gnKet(so,diem,daNoi,ketQua){const bai=GN[so],n=bai.cau.length,d=gnDoc(),dat=diem>=Math.ceil(n/2);let xu=0;
   d.cao[so]=Math.max(d.cao[so]||0,diem);
   if(dat&&!THAT&&!d.nhan[so]){d.nhan[so]=1;xu=1;const t=new Date();B.xu.unshift([String(t.getDate()).padStart(2,"0")+"/"+String(t.getMonth()+1).padStart(2,"0"),"Luyện nói Unit 7 - "+bai.ten,1]);luu();capNhatXu()}
   gnGhi(d);giaoDien(1);
-  const k=theMoi("card",`<div style="text-align:center"><h2>${bai.ten}</h2><p><b>Được điểm ${diem}/${n} câu</b></p>${xu?`<div><span class="num">+${xu}</span> xu</div>`:""}<p>${dat?gnNgau(GN_KHEN):THAT?gnNgau(GN_CO):`Đạt điểm ${Math.ceil(n/2)} câu thì được xu. ${gnNgau(GN_CO)}`}</p></div>`);
+  const k=theMoi("card",`<div style="text-align:center"><h2>${bai.ten}</h2><p><b>Được điểm ${diem}/${n} câu</b></p>${xu?`<div><span class="num">+${xu}</span> xu</div>`:""}<p>${dat?gnNgau(GN_KHEN):`Đạt điểm ${Math.ceil(n/2)} câu thì được xu. ${gnNgau(GN_CO)}`}</p></div>`);
   M().replaceChildren(k);
   if(so==3){const bm=daNoi.join(" "),docBai=(z=0)=>{if(z>=daNoi.length||!k.isConnected)return;gnDoc_(daNoi[z]);tv7Loa.onended=()=>{tv7Loa.onended=null;docBai(z+1)}};M().append(theMoi("card",`<h2>Bài nói của em</h2><p lang="en">${bm}</p>`),nut("🔊 Nghe cả bài","go phu",()=>docBai()),theMoi("card","<p>Em tập nói liền 4 câu này để nói cho cô nghe ở lớp nhé.</p>"))}
-  M().append(...(so<GN.length-1?[nut("Lên "+GN[so+1].ten,"go",()=>gnBai(so+1))]:[]),nut("Về Góc luyện nói","go phu",moGocNoi),nut("Làm lại","go phu",()=>gnBai(so)));scrollTo(0,0);if(dat)chucMung(90)}
+  M().append(...(so<GN.length-1?[nut("Lên "+GN[so+1].ten,"go",()=>gnBai(so+1))]:[]),nut("Về Góc luyện nói","go phu",moGocNoi),nut("Làm lại","go phu",()=>gnBai(so)));scrollTo(0,0);if(dat)chucMung(90);nopTv7Moi(51+so,ketQua,k)}
