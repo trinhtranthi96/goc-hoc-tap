@@ -1,0 +1,17 @@
+/* Unit 12 Jobs, Lesson 1 (lop3-unit12.html), dùng thêm vào de1.css và on3.css */
+.loa{display:inline-flex;align-items:center;justify-content:center;border:3px solid #1f7a45;background:#d8f5dc;border-radius:16px;min-height:48px;min-width:48px;padding:4px 12px;font-weight:900}
+.loa.to{display:flex;margin:8px auto 16px;min-height:76px;min-width:170px;font-size:1.3rem;border-radius:24px}
+.tien{flex:1;height:16px;border-radius:99px;background:#fffaf0;border:2px solid #e3b77f;overflow:hidden;margin:0 10px 0 4px}.tien i{display:block;height:100%;background:#1f7a45}
+.lon{display:block;width:100%;max-width:340px;height:210px;object-fit:contain;margin:6px auto 12px;background:#fff;border:3px solid #e3b77f;border-radius:20px}
+.hoi{font-size:1.5rem;font-weight:900;text-align:center;margin:6px 0 14px}.hoi u{text-decoration-color:#b34700}
+.hoi small{display:block;font-size:1.05rem;color:#7a5a3a;font-weight:700}
+.the7{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.the7 button{border:3px solid #e3b77f;background:#fffaf0;border-radius:18px;padding:8px;text-align:center;line-height:1.3}
+.the7 img,.the7 .chu{display:grid;place-items:center;width:100%;height:112px;object-fit:cover;object-position:50% 20%;background:#fff;border-radius:12px;margin-bottom:6px;font-size:2rem;font-weight:900;color:#1f7a45}
+.the7 b{display:block;font-size:1.3rem;font-weight:900}.the7 span{color:#7a5a3a}
+.mc{background:#fffaf0;border:3px solid #e3b77f;border-radius:18px;padding:12px;margin:10px 0;display:flex;align-items:center;gap:12px}.mc img{flex:none;width:92px;height:92px;object-fit:cover;object-position:50% 15%;border-radius:12px}
+.mc div{flex:1;min-width:0}.mc p{margin:0 0 4px;font-size:1.2rem;font-weight:900}.mc .mut{font-size:1rem;font-weight:700}
+.luoi .o.anh{padding:4px}.luoi .o.anh img{width:100%;height:132px;object-fit:cover;object-position:50% 20%;border-radius:10px}
+.ba{display:block;width:100%;text-align:left;padding:8px 14px;margin-bottom:10px}
+.chucai{justify-content:center;margin-bottom:12px}
+.mc p{display:flex;align-items:center;justify-content:space-between;gap:6px}.mc .loa{flex:none;min-width:44px;min-height:44px;padding:2px 6px}
