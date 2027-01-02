@@ -54,10 +54,10 @@ function trangDau(){
 function dauTrang(chu){const d=the("dau");d.append(ten(nut("✕","thoat",()=>{location.hash=""}),"Về trang đầu"),the("mut",chu));return d}
 function trangHoc(){
   M.replaceChildren(dauTrang("Học từ và mẫu câu"),the("",`<h1>Từ mới</h1><p class="mut">Chạm vào từng thẻ để nghe, rồi đọc to theo.</p>`));
-  const l=the("the7");TU.forEach(([e,v,am,h])=>l.append(nut(`${h?`<img src="jobs3/${h}.jpg" alt="">`:`<div class="chu">${{her:"👩",his:"👨",job:"💼"}[am]}</div>`}<b>${e} 🔊</b><span>${v}</span>`,"",()=>phat(am))));
+  const l=the("the7");TU.forEach(([e,v,am,h])=>l.append(nut(`${h?`<img src="jobs3/${h}.jpg?v=2" alt="">`:`<div class="chu">${{her:"👩",his:"👨",job:"💼"}[am]}</div>`}<b>${e} 🔊</b><span>${v}</span>`,"",()=>phat(am))));
   M.append(l,the("",`<h2>Mẫu câu: hỏi ai đó làm nghề gì</h2>`));
   [["doctor-f","Hỏi về cô ấy"],["teacher-m","Hỏi về anh ấy"]].forEach(([h,t])=>{
-    const e=the("mc",`<img src="jobs3/${h}.jpg" alt="">`),d=the("",`<span class="mut">${t}</span>`);
+    const e=the("mc",`<img src="jobs3/${h}.jpg?v=2" alt="">`),d=the("",`<span class="mut">${t}</span>`);
     [[`What's ${her(h)} job?`,"q-"+her(h)],[cauTL(h),tieng(h)]].forEach(([c,am])=>{const p=document.createElement("p");p.append(c+" ",ten(nut("🔊","loa",()=>phat(am)),"Nghe "+c));d.append(p)});e.append(d);M.append(e)});
   M.append(the("nho",`<ul><li>Cô ấy: hỏi <b>her</b>, trả lời <b>She's</b>.</li><li>Anh ấy: hỏi <b>his</b>, trả lời <b>He's</b>.</li><li>Trước nghề nghiệp có chữ <b>a</b>: She's <b>a</b> singer.</li></ul>`),nut("Làm bài 1","go",()=>{location.hash="bai-1"}))}
 
@@ -67,7 +67,7 @@ function moBai(i){
     const c=ds[z],g=the(""),dau=the("dau"),mot=`${z+1}/${ds.length}`;
     dau.append(ten(nut("✕","thoat",()=>{location.hash=""}),"Về trang đầu"),the("tien",`<i style="width:${z/ds.length*100}%"></i>`),the("",mot));
     g.append(dau,the("mut",`Bài ${i+1}. ${b.ten}`));
-    if(c.anh)g.append(the("",`<img class="lon" src="jobs3/${c.anh}.jpg" alt="Tranh của câu hỏi">`));
+    if(c.anh)g.append(the("",`<img class="lon" src="jobs3/${c.anh}.jpg?v=2" alt="Tranh của câu hỏi">`));
     const hoi=the("hoi"),veHoi=v=>{hoi.innerHTML=c.hoi.replace("_",`<u>${v||"&emsp;&emsp;&emsp;"}</u>`)+(c.phu?`<small>${c.phu}</small>`:"")};veHoi();g.append(hoi);
     if(c.nghe)g.append(nut("🔊 Nghe","loa to",()=>phat(c.nghe)));
     let roi=false;
@@ -79,7 +79,7 @@ function moBai(i){
       g.append(gt,t);phat(am);t.focus({preventScroll:true});t.scrollIntoView({block:"nearest"})};
     if(c.kieu=="chon"||c.kieu=="tranh"){
       const h=the("luoi "+(c.cot?"c1":c.sai.length==2?"c3":"c2"));
-      tron([c.dung,...c.sai]).forEach((x,n)=>{const e=nut(c.kieu=="tranh"?`<img src="jobs3/${x}.jpg" alt="Tranh ${n+1}">`:x,"o"+(c.kieu=="tranh"?" anh":""),()=>{
+      tron([c.dung,...c.sai]).forEach((x,n)=>{const e=nut(c.kieu=="tranh"?`<img src="jobs3/${x}.jpg?v=2" alt="Tranh ${n+1}">`:x,"o"+(c.kieu=="tranh"?" anh":""),()=>{
         [...h.children].forEach(y=>{y.disabled=true;if(y.v===c.dung)y.classList.add("d")});if(x!==c.dung)e.classList.add("s");cham(x===c.dung)});e.v=x;h.append(e)});
       g.append(h)}
     else if(c.kieu=="xep"){
