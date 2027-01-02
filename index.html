@@ -82,7 +82,9 @@ body.cho{color-scheme:light;--bg:#ffe9a3;--card:#fffaf0;--ink:#4a2c12;--mut:#7a5
 <script src="cau-hinh.js?v=6"></script>
 <script src="units.js?v=6"></script>
 <script src="nghe6.js?v=2"></script>
-<script src="tv7.js?v=18"></script><script src="nghe7.js?v=3"></script>
+<script src="tv7.js?v=19"></script><script src="nghe7.js?v=3"></script>
+<script src="leonui.js?v=1"></script>
+<script src="gocnoi.js?v=1"></script>
 <script>
 // cau-hinh.js có địa chỉ máy chủ Google thì trang chạy thật (đăng nhập, ghi xu vào bảng). Không có thì là bản mẫu với dữ liệu giả dưới đây.
 const MAY_CHU=window.MAY_CHU||"", THAT=!!MAY_CHU;
@@ -241,7 +243,7 @@ const NhanGiong=window.SpeechRecognition||window.webkitSpeechRecognition;
 const DIDONG=/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 const SO_CHU={10:"ten",11:"eleven",12:"twelve",13:"thirteen",14:"fourteen",15:"fifteen",16:"sixteen",17:"seventeen",18:"eighteen",19:"nineteen",20:"twenty"};
 // Máy nhận giọng hay viết số bằng chữ số, tách "teapot" thành hai từ, viết "that is" thay cho "that's". Đưa về một dạng trước khi chấm.
-const tuNoi=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/\d+/g,m=>SO_CHU[m]||m).replace(/\btea (?=pot|port|part)/g,"tea").replace(/\b(?:z|zee|see|the) ?boo\b|\bzeebu\b/g,"zebu")
+const tuNoi=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/favourite/g,"favorite").replace(/programme/g,"program").replace(/\bv ?t ?v ?/g,"vtv ").replace(/\byou tube\b/g,"youtube").replace(/\bdora ?emon\b/g,"doraemon").replace(/\b[1-9]\b/g,m=>"zero one two three four five six seven eight nine".split(" ")[m]).replace(/\d+/g,m=>SO_CHU[m]||m).replace(/\btea (?=pot|port|part)/g,"tea").replace(/\b(?:z|zee|see|the) ?boo\b|\bzeebu\b/g,"zebu")
   .replace(/\b(he|she|it|that) is\b/g,"$1's").replace(/\b(we|they) are\b/g,"$1're").replace(/\bdo not\b/g,"don't").replace(/\bis not\b/g,"isn't").replace(/\b(he|she|it|that)'s not\b/g,"$1 isn't").replace(/\byo[- ]?yo'?s?\b/g,m=>/s$/.test(m)?"yoyos":"yoyo").replace(/yoghurts?|yogurts/g,"yogurt").replace(/[^a-z0-9' ]/g," ").split(/\s+/).filter(Boolean);
 // Từ chính nghe gần giống vẫn được nhận, vì giọng trẻ em hay bị máy viết nhầm: yams thành jams, thirteen thành 30.
 const GAN={yams:["james","yum","yums"],yogurt:["yoga"],zebu:["zebo","zeebo","zibu","zippo","debut","zevu"],zoo:["zoom","zoos","zo","zu","sue"],riding:["writing"],grapes:["crepes"],shoes:["shows","choose"],shirts:["shut","shuts"],there:["their"],
@@ -340,6 +342,6 @@ function veKetQua(u,b,kq,d,n,them){let v=0;
   const ke=UNITS[u].bai[b],phan=phanCua(u,b).map(p=>{const t=kq.slice(v,v+=p.cau.length).reduce((a,x)=>a+x,0);return li(p.ten,`${t}/${p.cau.length}`,t<p.cau.length?"x":"")}).join("");
   M().innerHTML=card("",`<div class="sao" role="img" aria-label="${d} sao">${Array.from({length:n},(x,z)=>SAO(z<d)).join("")}</div><div style="text-align:center"><b>Em đã xong Bài ${b}, đúng ${d}/${n} câu!</b><div><span class="num">+${them}</span> xu</div><p class="mut">${them?`Heo của em có ${tong} xu.`:"Em đã nhận xu của bài này rồi. Em làm bài khác để nhận thêm nhé."}</p></div>`)+card("Từng phần",phan);
   M().append(...(ke?[nut(`Làm tiếp Bài ${b+1}: ${ke.ten}`,"go",()=>moBai(u,b+1))]:[]),nut("Nghỉ, xem heo xu",ke?"go phu":"go",()=>{go("Heo xu");scrollTo(0,0)}),nut("Làm lại bài này","go phu",()=>moBai(u,b)));scrollTo(0,0);chucMung(90)}
-function go(k){giaoDien(k=="Bài tập");clearTimeout(henPhat);if(tieng)tieng.pause();if(huyNoi){huyNoi();huyNoi=null}document.getElementById("m").innerHTML=P[k][1]();document.getElementById("menu").replaceChildren(...Object.keys(P).filter(n=>n!="Bài tập"||!THAT||S.baiTap||coNghe6()||coDe1()).map(n=>{const b=document.createElement("button");b.innerHTML=`<span>${P[n][0]}</span>${n}`;if(n==k)b.className="on";b.onclick=()=>{go(n);scrollTo(0,0)};return b}))}
+function go(k){leoDang=false;giaoDien(k=="Bài tập");clearTimeout(henPhat);if(tieng)tieng.pause();if(huyNoi){huyNoi();huyNoi=null}document.getElementById("m").innerHTML=P[k][1]();document.getElementById("menu").replaceChildren(...Object.keys(P).filter(n=>n!="Bài tập"||!THAT||S.baiTap||coNghe6()||coDe1()).map(n=>{const b=document.createElement("button");b.innerHTML=`<span>${P[n][0]}</span>${n}`;if(n==k)b.className="on";b.onclick=()=>{go(n);scrollTo(0,0)};return b}))}
 if(THAT){document.getElementById("demo").remove();manDangNhap()}else{doc();capNhatXu();go(B.dang&&UNITS[B.dang.u]?"Bài tập":"Trang chủ")}
 </script></body></html>
